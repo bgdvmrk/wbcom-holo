@@ -1,0 +1,159 @@
+<!-- wbcom.ru · голограмма спикера (по мотивам artem-voronkov.online/workshop). Вставлять целиком в блок T123 Tilda. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;900&display=swap">
+<style>
+.wbh{--page:#EEF1F5;--ink:#0A0A0A;--soft:#6B7280;--brand:#DC3025;--brand-h:#B8231A;--ease:cubic-bezier(.32,.72,0,1);--tight:"Inter Tight","Inter",-apple-system,sans-serif;--gut:clamp(16px,2.4vw,36px);
+  position:relative;height:100svh;min-height:640px;max-height:1000px;overflow:hidden;background:var(--page);color:var(--ink);font-family:var(--tight);-webkit-font-smoothing:antialiased}
+.wbh *,.wbh *::before,.wbh *::after{box-sizing:border-box;margin:0;padding:0}
+.wbh__stage{position:absolute;inset:0 0 0 36%}
+.wbh__stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.wbh__back{z-index:0}.wbh__front{z-index:3;pointer-events:none}
+.wbh__person{position:absolute;z-index:1;left:50%;bottom:0;height:86%;aspect-ratio:1000/758;transform:translateX(-47%);transition:opacity 1.2s var(--ease)}
+.wbh__video{display:block;width:100%;height:100%;object-fit:contain}
+.wbh.is-loading .wbh__person{opacity:0}
+.wbh__say{position:absolute;z-index:4;top:clamp(86px,15vh,150px);left:var(--gut);max-width:min(640px,44vw)}
+.wbh__kicker{font-weight:700;font-size:clamp(15px,1.1vw,18px);color:var(--soft);letter-spacing:-.01em;margin-bottom:16px}
+.wbh__say h2{font-weight:600;font-size:clamp(30px,2.9vw,54px);line-height:1.04;letter-spacing:-.04em;text-wrap:balance;color:var(--ink)}
+.wbh__say h2 b{color:var(--brand);font-weight:600}
+.wbh__note{display:flex;align-items:center;gap:12px;margin-top:clamp(36px,5vh,52px);font-weight:600;font-size:17px;line-height:1.25;color:#374151;max-width:330px}
+.wbh__note b{font-weight:900;font-size:34px;letter-spacing:-.045em;color:var(--brand);white-space:nowrap}
+.wbh__cta{margin-top:clamp(56px,8vh,90px);display:flex;align-items:center;gap:20px}
+.wbh__btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:66px;padding:0 38px;border-radius:999px;background:var(--brand);color:#fff!important;text-decoration:none!important;font-weight:700;font-size:21px;letter-spacing:-.01em;transition:background .25s,transform .25s var(--ease)}
+.wbh__btn:hover{background:var(--brand-h);transform:translateY(-1px)}
+.wbh__btn svg{width:21px;height:21px}
+.wbh__cta small{font-size:13px;line-height:1.35;color:var(--soft);max-width:230px}
+.wbh .rise{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.wbh .rise.is-in{opacity:1;transform:none}
+@media (max-width:760px){
+  .wbh{height:auto;min-height:0;max-height:none;display:flex;flex-direction:column;padding:40px var(--gut) 40px}
+  .wbh__stage{position:relative;inset:auto;height:min(86vw,600px);margin:0 calc(-1*var(--gut)) 10px;order:1}
+  .wbh__person{left:0;right:0;width:auto;height:100%;aspect-ratio:auto;transform:none}
+  .wbh__video{object-position:50% 100%}
+  .wbh__say{position:static;max-width:none;order:2}
+  .wbh__say h2{font-size:clamp(25px,6.9vw,36px)}
+  .wbh__note{margin-top:28px}
+  .wbh__cta{flex-direction:column;align-items:stretch;margin-top:36px}
+  .wbh__btn{min-height:60px;font-size:19px}
+}
+@media (prefers-reduced-motion:reduce){.wbh .rise{opacity:1;transform:none;transition:none}}
+</style>
+
+<section class="wbh is-loading" id="wbholo">
+  <div class="wbh__stage" aria-hidden="true">
+    <canvas class="wbh__back"></canvas>
+    <div class="wbh__person">
+      <video class="wbh__video" autoplay muted loop playsinline preload="auto"></video>
+    </div>
+    <canvas class="wbh__front"></canvas>
+  </div>
+  <div class="wbh__say rise">
+    <p class="wbh__kicker">Онлайн-конференция wbcom.ru</p>
+    <h2>Селлеры с&nbsp;оборотом в&nbsp;сотни миллионов разбирают <b>свои рабочие схемы на&nbsp;Wildberries и&nbsp;Ozon</b></h2>
+    <p class="wbh__note"><b>44</b><span>спикера за&nbsp;4 дня, по&nbsp;11 выступлений в&nbsp;день</span></p>
+    <div class="wbh__cta">
+      <a class="wbh__btn" href="#rec">Смотреть записи<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4.5L15.5 10 11 14.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<script type="module">
+const BASE = "https://bgdvmrk.github.io/wbcom-holo/";
+const root = document.getElementById("wbholo");
+const video = root.querySelector(".wbh__video");
+video.muted = true;
+video.poster = BASE + "holo-poster.webp";
+// Прозрачный фон: Safari/iPhone — HEVC с альфой (.mp4), остальные — VP9 с альфой (.webm)
+const ua = navigator.userAgent;
+const isSafari = /AppleWebKit/.test(ua) && !/(Chrome|Chromium|Edg|Android)\//.test(ua);
+const toPoster = () => { if (video.isConnected) video.replaceWith(Object.assign(new Image(), { src: BASE + "holo-poster.webp", className: "wbh__video", alt: "" })); };
+video.addEventListener("error", toPoster, { once: true });
+video.src = BASE + (isSafari ? "holo-hevc.mp4" : "holo.webm");
+video.play().catch(() => {});
+["touchstart", "scroll", "pointerdown"].forEach((ev) => window.addEventListener(ev, () => video.play().catch(() => {}), { once: true, passive: true }));
+
+// Карточки вокруг спикера: задний холст — за спиной, передний — перед ним
+const CARDS = [
+  { src: BASE + "card1.jpg", back: 0.7, front: -0.6, phase: 0.0 },
+  { src: BASE + "card2.jpg", back: 0.35, front: -0.9, phase: 2.1 },
+  { src: BASE + "card3.jpg", back: 0.55, front: -0.75, phase: 4.2 },
+];
+let holo = null;
+async function startHolo(back, front) {
+  const THREE = await import("https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js");
+  const load = (src) => new Promise((ok, no) => { const i = new Image(); i.crossOrigin = "anonymous"; i.onload = () => ok(i); i.onerror = no; i.src = src; });
+  const small = window.innerWidth < 760;
+  const imgs = await Promise.all(CARDS.map((c) => load(c.src)));
+  const mk = (canvas) => { const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); r.setPixelRatio(Math.min(devicePixelRatio, 2)); return r; };
+  const rBack = mk(back), rFront = mk(front);
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
+  camera.position.set(0, 0, small ? 5.2 : 4.9);
+  const tex = (img) => {
+    const pad = 48, w = 1000, h = Math.round((w * img.height) / img.width);
+    const c = document.createElement("canvas"); c.width = w + pad * 2; c.height = h + pad * 2;
+    const x = c.getContext("2d");
+    x.shadowColor = "rgba(15,23,42,.28)"; x.shadowBlur = 40; x.shadowOffsetY = 18;
+    x.beginPath(); x.roundRect(pad, pad, w, h, 26); x.fillStyle = "#fff"; x.fill();
+    x.shadowColor = "transparent"; x.save(); x.clip(); x.drawImage(img, pad, pad, w, h); x.restore();
+    x.lineWidth = 2; x.strokeStyle = "rgba(15,23,42,.08)"; x.stroke();
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+    return { t, aspect: c.height / c.width };
+  };
+  const cards = CARDS.map((c, i) => {
+    const { t, aspect } = tex(imgs[i]);
+    const w = small ? 1.12 : 1.38;
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, w * aspect), new THREE.MeshBasicMaterial({ map: t, transparent: true, opacity: 0, depthWrite: false }));
+    m.userData = { ...c, w, h: w * aspect }; scene.add(m); return m;
+  });
+  const ORBIT_X = 2.0, ORBIT_Z = 0.9, MARGIN = 0.06;
+  const TAN = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+  const view = { orbitX: ORBIT_X, cardScale: 1 };
+  const resize = () => {
+    const { clientWidth: w, clientHeight: h } = front;
+    if (!w || !h) return;
+    rBack.setSize(w, h, false); rFront.setSize(w, h, false);
+    camera.aspect = w / h; camera.updateProjectionMatrix();
+    const halfW = TAN * camera.position.z * camera.aspect;
+    const maxW = Math.max(...cards.map((m) => m.userData.w));
+    view.cardScale = Math.min(1, (halfW * 2) / (maxW * 2.7));
+    view.orbitX = Math.max(0.5, Math.min(ORBIT_X, halfW - (maxW * view.cardScale) / 2 - MARGIN));
+  };
+  new ResizeObserver(resize).observe(front); resize();
+  let visible = true;
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(front);
+  let revealStart = null;
+  const clock = new THREE.Clock();
+  rFront.setAnimationLoop(() => {
+    if (!visible || document.hidden) return;
+    const t = clock.getElapsedTime();
+    const shown = revealStart === null ? 0 : Math.max(0, Math.min(1, (performance.now() - revealStart - 700) / 900));
+    cards.forEach((m) => {
+      const a = t * 0.22 + m.userData.phase;
+      const z = Math.sin(a) * ORBIT_Z;
+      const limY = TAN * (camera.position.z - z) - (m.userData.h * view.cardScale) / 2 - MARGIN;
+      const yRaw = m.userData.back + (m.userData.front - m.userData.back) * (Math.sin(a) + 1) / 2 + Math.sin(t * 0.6 + m.userData.phase) * 0.04;
+      m.scale.setScalar(view.cardScale);
+      m.position.set(Math.cos(a) * view.orbitX, Math.max(-limY, Math.min(limY, yRaw)), z);
+      m.lookAt(camera.position.x, m.position.y, camera.position.z);
+      m.rotateY(Math.cos(a) * -0.35);
+      m.material.opacity = shown * (0.6 + 0.4 * THREE.MathUtils.smoothstep(z, -0.35, 0.35));
+    });
+    cards.forEach((m) => { m.visible = m.position.z < 0; }); rBack.render(scene, camera);
+    cards.forEach((m) => { m.visible = m.position.z >= 0; }); rFront.render(scene, camera);
+  });
+  return { reveal: () => { revealStart = performance.now(); } };
+}
+
+const reveal = () => {
+  root.classList.remove("is-loading");
+  video.play().catch(() => {});
+  setTimeout(() => { if (video.isConnected && video.paused) video.play().catch(toPoster); }, 1200);
+  root.querySelectorAll(".rise").forEach((e, i) => setTimeout(() => e.classList.add("is-in"), 120 * i));
+  holo?.reveal();
+};
+startHolo(root.querySelector(".wbh__back"), root.querySelector(".wbh__front"))
+  .then((h) => { holo = h; }).catch(() => {})
+  .finally(() => {
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); reveal(); } }, { threshold: 0.2 });
+    io.observe(root);
+  });
+</script>
