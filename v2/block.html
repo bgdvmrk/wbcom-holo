@@ -65,13 +65,13 @@ const BASE = "https://bgdvmrk.github.io/wbcom-holo/v2/";
 const root = document.getElementById("wbholo");
 const video = root.querySelector(".wbh__video");
 video.muted = true;
-video.poster = BASE + "holo-poster.webp?v=3";
+video.poster = BASE + "holo-poster.webp?v=4";
 // Прозрачный фон: Safari/iPhone — HEVC с альфой (.mp4), остальные — VP9 с альфой (.webm)
 const ua = navigator.userAgent;
 const isSafari = /AppleWebKit/.test(ua) && !/(Chrome|Chromium|Edg|Android)\//.test(ua);
-const toPoster = () => { if (video.isConnected) video.replaceWith(Object.assign(new Image(), { src: BASE + "holo-poster.webp?v=3", className: "wbh__video", alt: "" })); };
+const toPoster = () => { if (video.isConnected) video.replaceWith(Object.assign(new Image(), { src: BASE + "holo-poster.webp?v=4", className: "wbh__video", alt: "" })); };
 video.addEventListener("error", toPoster, { once: true });
-video.src = BASE + (isSafari ? "holo-hevc.mp4?v=3" : "holo.webm?v=3");
+video.src = BASE + (isSafari ? "holo-hevc.mp4?v=4" : "holo.webm?v=4");
 video.play().catch(() => {});
 ["touchstart", "scroll", "pointerdown"].forEach((ev) => window.addEventListener(ev, () => video.play().catch(() => {}), { once: true, passive: true }));
 
