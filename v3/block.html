@@ -185,10 +185,10 @@ async function startHolo(back, front) {
           x0 = Math.min(x0, sx); x1 = Math.max(x1, sx); y0 = Math.min(y0, sy); y1 = Math.max(y1, sy);
         });
         const ix = Math.max(0, Math.min(x1, fx1) - Math.max(x0, fx0)), iy = Math.max(0, Math.min(y1, fy1) - Math.max(y0, fy0));
-        cover = Math.min(1, (ix * iy) / faceArea * 2.2);
+        cover = Math.min(1, (ix * iy) / faceArea * 5);
       }
       m.userData.cover = (m.userData.cover || 0) + (cover - (m.userData.cover || 0)) * 0.12;
-      m.material.opacity = shown * swap * (1 - 0.88 * m.userData.cover) * (0.6 + 0.4 * THREE.MathUtils.smoothstep(z, -0.35, 0.35));
+      m.material.opacity = shown * swap * (1 - 0.96 * m.userData.cover) * (0.6 + 0.4 * THREE.MathUtils.smoothstep(z, -0.35, 0.35));
     });
     cards.forEach((m) => { m.visible = m.position.z < 0; }); rBack.render(scene, camera);
     cards.forEach((m) => { m.visible = m.position.z >= 0; }); rFront.render(scene, camera);
