@@ -1,0 +1,45 @@
+<!-- claudeconf: «Программа» — как в wbcom.ru до расписания: спикер + тема, три колонки. Точное время позже. НА САЙТ — ТОЛЬКО ПОСЛЕ «ДА» МАРКА. -->
+<div id="ccpr" class="ccpr">
+  <div class="ccpr__wrap">
+    <div class="ccpr__head">
+      <div class="ccpr__title">Программа</div>
+      <div class="ccpr__pill">24–26 декабря</div>
+    </div>
+    <div class="ccpr__lead">Темы и спикеры конференции. Точное время выступлений опубликуем ближе к старту.</div>
+    <div class="ccpr__grid">
+
+      <div class="ccpr__item">
+        <i class="ccpr__ava" role="img" aria-label="Алина Чурилова" style="background-image:url(https://bgdvmrk.github.io/wbcom-holo/cc/churilova/churilova_photo.webp?v=1)"></i>
+        <div>
+          <div class="ccpr__name">Алина Чурилова</div>
+          <div class="ccpr__topic">ИИ-агенты и&nbsp;автоматизация бизнеса: как создать команду цифровых сотрудников</div>
+        </div>
+      </div>
+
+      <div class="ccpr__item">
+        <i class="ccpr__ava" role="img" aria-label="Кирилл Пшинник" style="background-image:url(https://bgdvmrk.github.io/wbcom-holo/cc/pshinnik/pshinnik_cover.webp?v=1)"></i>
+        <div>
+          <div class="ccpr__name">Кирилл Пшинник</div>
+          <div class="ccpr__topic">AI-native компания: как перестроить бизнес вокруг искусственного интеллекта. Опыт «Зерокодера»</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+<style>
+#ccpr{background:#0d0d0d;color:#fff;font-family:var(--t-text-font,Arial);padding:50px 0 50px}
+#ccpr *{box-sizing:border-box}
+#ccpr .ccpr__wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+#ccpr .ccpr__head{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+#ccpr .ccpr__title{font-family:var(--t-headline-font,Arial);font-size:50px;line-height:1.05;font-weight:300;letter-spacing:-3.2px;text-transform:uppercase;background:linear-gradient(0turn,#6b6b6b 0%,#ececec 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+#ccpr .ccpr__pill{background:linear-gradient(90deg,#d8341c,#f0683c);border-radius:999px;padding:8px 16px;font-size:15px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;white-space:nowrap}
+#ccpr .ccpr__lead{margin-top:18px;font-size:16px;color:#9a9a9a;padding-bottom:22px;border-bottom:1px solid #2a2a2a}
+#ccpr .ccpr__grid{display:grid;grid-template-columns:repeat(3,1fr);column-gap:24px}
+#ccpr .ccpr__item{display:flex;gap:14px;align-items:flex-start;padding:22px 0 30px;border-bottom:1px solid #2a2a2a}
+#ccpr .ccpr__ava{flex:0 0 46px;width:46px;height:46px;border-radius:50%;background-color:#d8341c;background-size:200%;background-position:50% 24%;background-repeat:no-repeat;display:block;box-shadow:0 0 0 2px #d8341c}
+#ccpr .ccpr__name{margin-top:10px;font-size:18px;font-weight:600;line-height:1.2}
+#ccpr .ccpr__topic{margin-top:8px;font-size:13px;line-height:1.45;color:#cfcfcf}
+@media (max-width:1199px){#ccpr .ccpr__wrap{max-width:960px}#ccpr .ccpr__title{font-size:37px;letter-spacing:-2.2px}#ccpr .ccpr__grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:639px){#ccpr{padding:30px 0}#ccpr .ccpr__wrap{max-width:360px}#ccpr .ccpr__title{font-size:35px;letter-spacing:-.8px}#ccpr .ccpr__pill{font-size:12px;padding:6px 12px}#ccpr .ccpr__lead{font-size:13px}#ccpr .ccpr__grid{grid-template-columns:1fr}#ccpr .ccpr__name{font-size:16px}}
+</style>
