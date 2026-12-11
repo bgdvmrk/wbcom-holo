@@ -1,0 +1,113 @@
+<div id="ccai">
+  <div class="ccai__wrap">
+    <div class="ccai__head">
+      <div class="ccai__tag">Только практика</div>
+      <h2 class="ccai__title">Эту конференцию<br>собирал <span>Claude</span></h2>
+      <p class="ccai__lead">Мы не рассказываем про ИИ со стороны. Сайт, который вы сейчас листаете, подбор спикеров, переписку и бота регистрации во многом сделал Claude. Человек ставил задачу и говорил «да» или «переделай».</p>
+    </div>
+
+    <div class="ccai__grid">
+      <div class="ccai__term" aria-hidden="true">
+        <div class="ccai__bar"><i></i><i></i><i></i><b>claude — claudeconf.ru</b></div>
+        <div class="ccai__screen"><div class="ccai__lines"></div><span class="ccai__cur"></span></div>
+      </div>
+
+      <div class="ccai__cases">
+        <div class="ccai__case"><div class="ccai__n">01</div><div><div class="ccai__ct">Сайт целиком</div><div class="ccai__cd">Блоки, вёрстка, анимации и правки — код пишет Claude, команда только утверждает</div></div></div>
+        <div class="ccai__case"><div class="ccai__n">02</div><div><div class="ccai__ct">Живые карточки спикеров</div><div class="ccai__cd">Нашёл в YouTube спокойные кадры, вырезал человека из видео и собрал анимацию</div></div></div>
+        <div class="ccai__case"><div class="ccai__n">03</div><div><div class="ccai__ct">Подбор спикеров</div><div class="ccai__cd">Разобрал 238 авторов и 506 каналов ИИ-ниши, сравнил охваты и отобрал сильнейших</div></div></div>
+        <div class="ccai__case"><div class="ccai__n">04</div><div><div class="ccai__ct">Переписка со спикерами</div><div class="ccai__cd">Черновики писем пишет Claude, человек жмёт ✅ — и письмо уходит</div></div></div>
+        <div class="ccai__case"><div class="ccai__n">05</div><div><div class="ccai__ct">Бот регистрации</div><div class="ccai__cd">@claudeconfbot принимает регистрации и сам присылает материалы</div></div></div>
+      </div>
+    </div>
+
+    <div class="ccai__cta">
+      <div class="ccai__ctat">Нельзя игнорировать, сколько работы ИИ уже забирает на себя — и превращает в деньги. На конференции спикеры покажут это на своих кейсах.</div>
+      <a class="ccai__btn" href="https://t.me/claudeconfbot?start=site" target="_blank" rel="noopener">↘ Зарегистрироваться бесплатно</a>
+    </div>
+  </div>
+</div>
+<style>
+#ccai{background:#0d0d0d;color:#fff;font-family:var(--t-text-font,Arial);padding:70px 0 70px}
+#ccai *{box-sizing:border-box}
+#ccai .ccai__wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+#ccai .ccai__tag{display:inline-block;padding:7px 14px;border-radius:30px;background:linear-gradient(90deg,#e8502a,#c8201c);font-size:13px;font-weight:600;letter-spacing:.6px;text-transform:uppercase}
+#ccai .ccai__title{margin:18px 0 0;font-family:var(--t-headline-font,Arial);font-size:50px;line-height:1.05;font-weight:300;letter-spacing:-3px;text-transform:uppercase;background:linear-gradient(0turn,#6b6b6b 0%,#ececec 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+#ccai .ccai__title span{background:linear-gradient(90deg,#ff7a45,#e8302a);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:500}
+#ccai .ccai__lead{max-width:760px;margin:18px 0 0;font-size:17px;line-height:1.5;color:#bdbdbd}
+#ccai .ccai__grid{display:grid;grid-template-columns:1.05fr 1fr;gap:22px;margin-top:36px;align-items:stretch}
+#ccai .ccai__term{background:#141414;border:1px solid #262626;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;min-height:380px;box-shadow:0 30px 80px -40px rgba(232,64,32,.45)}
+#ccai .ccai__bar{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid #232323;background:#181818}
+#ccai .ccai__bar i{width:11px;height:11px;border-radius:50%;background:#3a3a3a}
+#ccai .ccai__bar i:first-child{background:#e8502a}
+#ccai .ccai__bar b{margin-left:10px;font-weight:400;font-size:12px;color:#7d7d7d;font-family:ui-monospace,Menlo,monospace}
+#ccai .ccai__screen{flex:1;padding:18px 20px;font-family:ui-monospace,Menlo,monospace;font-size:13.5px;line-height:1.65;color:#d6d6d6;overflow:hidden}
+#ccai .ccai__l{white-space:pre-wrap;word-break:break-word}
+#ccai .ccai__l.u{color:#fff}
+#ccai .ccai__l.u:before{content:"› ";color:#ff7a45}
+#ccai .ccai__l.ok{color:#8fd19e}
+#ccai .ccai__l.dim{color:#7d7d7d}
+#ccai .ccai__cur{display:inline-block;width:8px;height:15px;background:#ff7a45;vertical-align:-2px;animation:ccaiB 1s steps(1) infinite}
+@keyframes ccaiB{50%{opacity:0}}
+#ccai .ccai__cases{display:flex;flex-direction:column;gap:10px}
+#ccai .ccai__case{display:flex;gap:16px;align-items:flex-start;background:#161616;border:1px solid #232323;border-radius:16px;padding:16px 18px;transition:border-color .4s,background .4s}
+#ccai .ccai__case.on{border-color:#e8502a;background:#1b1412}
+#ccai .ccai__n{flex:none;font-family:var(--t-headline-font,Arial);font-size:22px;font-weight:300;color:#e8502a;line-height:1.1}
+#ccai .ccai__ct{font-size:16px;font-weight:600}
+#ccai .ccai__cd{margin-top:4px;font-size:13.5px;line-height:1.45;color:#a9a9a9}
+#ccai .ccai__cta{margin-top:30px;display:flex;align-items:center;justify-content:space-between;gap:24px;background:linear-gradient(90deg,#1e1e1e,#1a1210);border-radius:18px;padding:24px 28px}
+#ccai .ccai__ctat{font-size:19px;line-height:1.4;font-weight:500;max-width:720px}
+#ccai .ccai__btn{flex:none;display:inline-block;padding:18px 28px;border-radius:12px;background:linear-gradient(90deg,#e8502a,#c8201c);color:#fff;text-decoration:none;font-weight:600;font-size:15px;letter-spacing:.4px;text-transform:uppercase;transition:transform .2s,box-shadow .2s}
+#ccai .ccai__btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px -10px rgba(232,64,32,.7)}
+@media (max-width:1199px){
+  #ccai .ccai__wrap{max-width:960px}
+  #ccai .ccai__title{font-size:37px;letter-spacing:-2px}
+}
+@media (max-width:899px){
+  #ccai .ccai__grid{grid-template-columns:1fr}
+  #ccai .ccai__term{min-height:300px}
+  #ccai .ccai__cta{flex-direction:column;align-items:flex-start}
+}
+@media (max-width:639px){
+  #ccai{padding:40px 0}
+  #ccai .ccai__wrap{max-width:360px}
+  #ccai .ccai__title{font-size:30px;letter-spacing:-1px}
+  #ccai .ccai__lead{font-size:14px}
+  #ccai .ccai__screen{font-size:11.5px;padding:14px}
+  #ccai .ccai__ctat{font-size:16px}
+  #ccai .ccai__btn{width:100%;text-align:center}
+}
+</style>
+<script>
+(function(){
+  var root=document.getElementById('ccai'); if(!root) return;
+  var box=root.querySelector('.ccai__lines'), cases=root.querySelectorAll('.ccai__case');
+  var S=[
+    [0,'u','Сверстай блок спикеров для claudeconf.ru'],
+    [0,'dim','Пишу HTML и CSS, ставлю на тестовую страницу…'],
+    [0,'ok','✓ Готово. Жду вашего «да»'],
+    [1,'u','Сделай живые карточки из их видео'],
+    [1,'dim','Ищу на YouTube спокойные кадры, вырезаю фон…'],
+    [1,'ok','✓ 7 карточек · оживают по очереди'],
+    [2,'u','Кого ещё позвать спикером?'],
+    [2,'dim','Сравниваю 238 авторов и 506 каналов по охватам…'],
+    [2,'ok','✓ Шорт-лист с цифрами готов'],
+    [3,'u','Напиши спикерам по датам'],
+    [3,'ok','✓ Черновики в чате — жмите ✅'],
+    [4,'u','Собери бота регистрации'],
+    [4,'ok','✓ @claudeconfbot принимает регистрации']
+  ];
+  var i=0,started=false,reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function mark(k){[].forEach.call(cases,function(c,j){c.classList.toggle('on',j===k);});}
+  function add(cls){var d=document.createElement('div');d.className='ccai__l '+cls;box.appendChild(d);
+    while(box.children.length>9) box.removeChild(box.firstChild); return d;}
+  function type(el,txt,cb){var n=0;(function t(){el.textContent=txt.slice(0,++n); if(n<txt.length) setTimeout(t,reduce?0:28); else cb();})();}
+  function step(){
+    if(i>=S.length){ setTimeout(function(){box.innerHTML='';i=0;step();},3500); return; }
+    var s=S[i++]; mark(s[0]); var el=add(s[1]);
+    if(s[1]==='u') type(el,s[2],function(){setTimeout(step,500);});
+    else { el.textContent=s[2]; setTimeout(step,s[1]==='ok'?1300:900); }
+  }
+  new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting&&!started){started=true;step();} });},{threshold:.3}).observe(root);
+})();
+</script>
