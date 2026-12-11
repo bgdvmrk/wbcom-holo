@@ -21,6 +21,40 @@
       </div>
     </div>
 
+
+    <div class="ccai__bts">
+      <div class="ccai__btsh">
+        <div class="ccai__tag ccai__tag--dim">Внутрянка</div>
+        <h3 class="ccai__h3">Как Claude собрал живую карточку <span>Артёма Воронкова</span></h3>
+        <p class="ccai__sub">Реальные шаги и итерации — без монтажа и без дизайнера</p>
+      </div>
+      <div class="ccai__steps">
+        <div class="ccai__st"><div class="ccai__img"><img src="https://bgdvmrk.github.io/wbcom-holo/cc/bts/vor_1_src.webp" alt="" loading="lazy"><i>1</i></div>
+          <div class="ccai__p">Найди у Артёма кадры, где он спокойно говорит в камеру</div>
+          <div class="ccai__r">Скачал фрагмент ролика с YouTube в 1080p — 75 кадров</div></div>
+        <div class="ccai__st"><div class="ccai__img"><img src="https://bgdvmrk.github.io/wbcom-holo/cc/bts/vor_2_mask.webp" alt="" loading="lazy"><i>2</i></div>
+          <div class="ccai__p">Вырежи человека из фона</div>
+          <div class="ccai__r">Нейросеть построила маску на каждый кадр. Микрофон она за человека не считает</div></div>
+        <div class="ccai__st"><div class="ccai__img"><img src="https://bgdvmrk.github.io/wbcom-holo/cc/bts/vor_3_bug.webp" alt="" loading="lazy"><i>3</i><b class="ccai__bad">баг</b></div>
+          <div class="ccai__p">Положи на фирменный оранжевый фон</div>
+          <div class="ccai__r">Первая версия: чёрный микрофон просвечивает и становится оранжевым</div></div>
+        <div class="ccai__st"><div class="ccai__img"><img src="https://bgdvmrk.github.io/wbcom-holo/cc/bts/vor_4_fix.webp" alt="" loading="lazy"><video class="ccai__vid" muted playsinline loop preload="none" data-src="https://bgdvmrk.github.io/wbcom-holo/cc/voronkov/voronkov_live_tall.mp4?v=2"></video><i>4</i><b class="ccai__ok">итог</b></div>
+          <div class="ccai__p">Почини микрофон</div>
+          <div class="ccai__r">Claude нашёл микрофон по форме и цвету, вернул ему цвет — карточка ожила</div></div>
+      </div>
+
+      <div class="ccai__btsh ccai__btsh--2">
+        <h3 class="ccai__h3">Четыре итерации обложки <span>Кирилла Пшинника</span></h3>
+        <p class="ccai__sub">Под каждой — настоящий комментарий организатора. Claude переделывал, пока не услышал «ставь»</p>
+      </div>
+      <div class="ccai__steps ccai__steps--it">
+        <div class="ccai__st"><div class="ccai__img"><img src="https://bgdvmrk.github.io/wbcom-holo/cc/bts/psh_1.webp" alt="" loading="lazy"><i>v1</i></div><div class="ccai__fb">«у Пшинника не чб»</div></div>
+        <div class="ccai__st"><div class="ccai__img"><img src="https://bgdvmrk.github.io/wbcom-holo/cc/bts/psh_2.webp" alt="" loading="lazy"><i>v2</i></div><div class="ccai__fb">«он унылый на нём»</div></div>
+        <div class="ccai__st"><div class="ccai__img"><img src="https://bgdvmrk.github.io/wbcom-holo/cc/bts/psh_3.webp" alt="" loading="lazy"><i>v3</i></div><div class="ccai__fb">«это не улыбка, а ОСКАЛ»</div></div>
+        <div class="ccai__st"><div class="ccai__img"><img src="https://bgdvmrk.github.io/wbcom-holo/cc/bts/psh_4.webp" alt="" loading="lazy"><i>v4</i><b class="ccai__ok">итог</b></div><div class="ccai__fb ccai__fb--ok">«ТОП, ставь»</div></div>
+      </div>
+    </div>
+
     <div class="ccai__cta">
       <div class="ccai__ctat">Нельзя игнорировать, сколько работы ИИ уже забирает на себя — и превращает в деньги. На конференции спикеры покажут это на своих кейсах.</div>
       <a class="ccai__btn" href="https://t.me/claudeconfbot?start=site" target="_blank" rel="noopener">↘ Зарегистрироваться бесплатно</a>
@@ -55,6 +89,33 @@
 #ccai .ccai__n{flex:none;font-family:var(--t-headline-font,Arial);font-size:22px;font-weight:300;color:#e8502a;line-height:1.1}
 #ccai .ccai__ct{font-size:16px;font-weight:600}
 #ccai .ccai__cd{margin-top:4px;font-size:13.5px;line-height:1.45;color:#a9a9a9}
+#ccai .ccai__bts{margin-top:56px;padding-top:44px;border-top:1px solid #222}
+#ccai .ccai__tag--dim{background:#222;color:#ff7a45}
+#ccai .ccai__btsh--2{margin-top:52px}
+#ccai .ccai__h3{margin:14px 0 0;font-family:var(--t-headline-font,Arial);font-size:32px;line-height:1.1;font-weight:400;letter-spacing:-1.2px;color:#ececec}
+#ccai .ccai__h3 span{color:#ff7a45}
+#ccai .ccai__sub{margin:10px 0 0;font-size:15px;color:#9a9a9a}
+#ccai .ccai__steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:26px;counter-reset:st}
+#ccai .ccai__st{position:relative;opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+#ccai .ccai__steps.in .ccai__st{opacity:1;transform:none}
+#ccai .ccai__steps .ccai__st:nth-child(2){transition-delay:.15s}
+#ccai .ccai__steps .ccai__st:nth-child(3){transition-delay:.3s}
+#ccai .ccai__steps .ccai__st:nth-child(4){transition-delay:.45s}
+#ccai .ccai__steps:not(.ccai__steps--it) .ccai__st:not(:last-child):after{content:"→";position:absolute;right:-15px;top:calc(50% - 60px);font-size:18px;color:#e8502a;z-index:2}
+#ccai .ccai__img{position:relative;aspect-ratio:426/612;border-radius:16px;overflow:hidden;background:#161616;border:1px solid #242424}
+#ccai .ccai__img img,#ccai .ccai__vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+#ccai .ccai__vid{opacity:0;transition:opacity .5s}
+#ccai .ccai__vid.on{opacity:1}
+#ccai .ccai__img i{position:absolute;left:10px;top:10px;min-width:28px;height:28px;padding:0 8px;border-radius:14px;background:rgba(13,13,13,.75);backdrop-filter:blur(6px);font-style:normal;font-size:13px;font-weight:600;line-height:28px;text-align:center;color:#fff;z-index:2}
+#ccai .ccai__img b{position:absolute;right:10px;top:10px;padding:5px 10px;border-radius:12px;font-size:11px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;z-index:2}
+#ccai .ccai__bad{background:#3a1512;color:#ff8a70;border:1px solid #7a2a20}
+#ccai .ccai__ok{background:#12301b;color:#8fd19e;border:1px solid #2a6a3a}
+#ccai .ccai__p{margin-top:12px;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;line-height:1.5;color:#fff}
+#ccai .ccai__p:before{content:"› ";color:#ff7a45}
+#ccai .ccai__r{margin-top:6px;font-size:13px;line-height:1.45;color:#9f9f9f}
+#ccai .ccai__fb{position:relative;margin-top:14px;display:inline-block;padding:10px 14px;border-radius:4px 14px 14px 14px;background:#1e1e1e;border:1px solid #2a2a2a;font-size:14px;color:#e6e6e6}
+#ccai .ccai__fb:before{content:"Марк, организатор";display:block;margin-bottom:3px;font-size:10.5px;letter-spacing:.4px;text-transform:uppercase;color:#7d7d7d}
+#ccai .ccai__fb--ok{border-color:#2a6a3a;background:#12201a;color:#bff0c9}
 #ccai .ccai__cta{margin-top:30px;display:flex;align-items:center;justify-content:space-between;gap:24px;background:linear-gradient(90deg,#1e1e1e,#1a1210);border-radius:18px;padding:24px 28px}
 #ccai .ccai__ctat{font-size:19px;line-height:1.4;font-weight:500;max-width:720px}
 #ccai .ccai__btn{flex:none;display:inline-block;padding:18px 28px;border-radius:12px;background:linear-gradient(90deg,#e8502a,#c8201c);color:#fff;text-decoration:none;font-weight:600;font-size:15px;letter-spacing:.4px;text-transform:uppercase;transition:transform .2s,box-shadow .2s}
@@ -76,6 +137,12 @@
   #ccai .ccai__screen{font-size:11.5px;padding:14px}
   #ccai .ccai__ctat{font-size:16px}
   #ccai .ccai__btn{width:100%;text-align:center}
+  #ccai .ccai__steps{grid-template-columns:repeat(2,1fr);gap:12px}
+  #ccai .ccai__steps .ccai__st:after{display:none}
+  #ccai .ccai__h3{font-size:22px;letter-spacing:-.5px}
+  #ccai .ccai__p{font-size:11px}
+  #ccai .ccai__r{font-size:11.5px}
+  #ccai .ccai__fb{font-size:12px;padding:8px 10px}
 }
 </style>
 <script>
@@ -108,6 +175,10 @@
     if(s[1]==='u') type(el,s[2],function(){setTimeout(step,500);});
     else { el.textContent=s[2]; setTimeout(step,s[1]==='ok'?1300:900); }
   }
+  [].forEach.call(root.querySelectorAll('.ccai__steps'),function(el){
+    new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting){ el.classList.add('in');
+      var v=el.querySelector('.ccai__vid'); if(v&&!v.src){ v.src=v.dataset.src; setTimeout(function(){ var p=v.play(); if(p&&p.catch)p.catch(function(){}); v.classList.add('on'); },1400); } } });},{threshold:.25}).observe(el);
+  });
   new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting&&!started){started=true;step();} });},{threshold:.3}).observe(root);
 })();
 </script>
