@@ -78,7 +78,7 @@
 #ccpr .ccl__n{display:flex;gap:14px;align-items:flex-start;padding:20px 0}
 #ccpr .ccl__n i{flex:0 0 46px;height:46px;border-radius:50%;background:#d8341c 50%/cover no-repeat;box-shadow:0 0 0 2px #d8341c}
 #ccpr .ccl__n b{display:block;font-size:17px;font-weight:600;line-height:1.2}
-#ccpr .ccl__n span{display:block;margin-top:6px;font-size:14.5px;line-height:1.4;color:#d9d9d9}
+#ccpr .ccl__n div>span{display:block;margin-top:6px;font-size:14.5px;line-height:1.4;color:#d9d9d9}
 .ccl-chip{position:fixed;left:50%;bottom:18px;z-index:980;width:min(600px,calc(100vw - 32px));box-sizing:border-box;transform:translate(-50%,160%);visibility:hidden;transition:transform .45s cubic-bezier(.2,.9,.3,1.1),visibility 0s .45s,bottom .35s;display:flex;align-items:center;gap:12px;padding:8px;border-radius:99px;background:rgba(20,20,20,.95);box-shadow:0 0 0 1px rgba(240,122,69,.5),0 14px 40px rgba(0,0,0,.6);font-family:var(--t-text-font,Arial);color:#fff}
 .ccl-chip.show{transform:translate(-50%,0);visibility:visible;transition:transform .45s cubic-bezier(.2,.9,.3,1.1),bottom .35s}
 .ccl-chip img{flex:0 0 46px;width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:50% 22%;box-shadow:0 0 0 2px #DC3025;margin-left:2px}
@@ -116,6 +116,7 @@
   #ccpr .ccl__soon b{font-size:16px}#ccpr .ccl__soon span{font-size:13px}
   #ccpr .ccl__ng{grid-template-columns:1fr}#ccpr .ccl__n{padding:16px 0 0}#ccpr .ccl__nh{font-size:16px}
   .ccl-chip{bottom:12px;gap:10px;width:calc(100vw - 24px)}
+  .ccl-chip.q em{display:none}
   .ccl-chip__n{font-size:16px}.ccl-chip__l{font-size:10.5px;letter-spacing:.3px}
   .ccl-chip a,.ccl-chip a:visited{padding:0 16px;height:44px;font-size:14px}
 }
@@ -236,7 +237,7 @@
     }
     if(chip._t!==s.t){chip._t=s.t;chip.querySelector('img').src=cover(s.k);chip.querySelector('.ccl-chip__n').textContent=P[s.k][0];chip.querySelector('em').textContent='до '+hm(s.e)}
     chip.querySelector('.ccl-chip__l span').textContent=q?'Вопросы спикеру':'Сейчас в эфире';
-    chip.classList.add('show');
+    chip.classList.toggle('q',!!q);chip.classList.add('show');
   }
   // не перекрываем всплывашку «Новая регистрация»
   function chipPos(){
