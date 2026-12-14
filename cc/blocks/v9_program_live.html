@@ -68,6 +68,7 @@
 #ccpr .ccl__lg{display:flex;justify-content:space-between;gap:6px;font-size:12px;margin-top:6px;color:rgba(255,255,255,.55);white-space:nowrap}
 #ccpr .ccl__lg .hot{color:#FF8A5C;font-weight:700}
 #ccpr .ccl__mn{font-size:13.5px;line-height:1.3;color:rgba(255,255,255,.8);margin-top:6px;font-variant-numeric:tabular-nums}
+#ccpr em{font-style:normal}#ccpr q{display:none;quotes:none}
 #ccpr .ccl__soon{grid-column:span var(--d);border:1px dashed #333;border-radius:20px;min-height:150px;padding:26px;display:flex;flex-direction:column;justify-content:center;gap:8px}
 #ccpr .ccl__soon b{font-size:20px;line-height:1.25;font-weight:600}
 #ccpr .ccl__soon span{font-size:15px;line-height:1.4;color:#9a9a9a}
@@ -108,7 +109,8 @@
   #ccpr .ccl__in{padding:10px 4px 0}
   #ccpr .ccl__nm{font-size:16px;margin-top:7px}
   #ccpr .ccl__tp{font-size:13px;line-height:1.32}
-  #ccpr .ccl__lg{font-size:10.5px}
+  #ccpr .ccl__c em{display:none}#ccpr .ccl__c q{display:inline}
+  #ccpr .ccl__lg{font-size:11.5px}
   #ccpr .ccl__mn{font-size:12px}
   #ccpr .ccl__soon{grid-column:span var(--m);min-height:110px;padding:16px}
   #ccpr .ccl__soon b{font-size:16px}#ccpr .ccl__soon span{font-size:13px}
@@ -165,7 +167,7 @@
     if(day===d)return;day=d;unfold=false;
     [].forEach.call(root.querySelectorAll('.ccl__tab'),function(b){var on=+b.dataset.d===d;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
     var l=S.filter(function(s){return s.d===d}),n=l.length;
-    $('cards').innerHTML=l.map(function(s){return'<div class="ccl__c" data-t="'+s.t+'"><div class="ccl__ph"><img src="'+cover(s.k)+'" alt="'+P[s.k][0]+'" loading="lazy"><span class="ccl__tag" hidden></span></div><div class="ccl__in"><span class="ccl__tm">'+hm(s.t)+'</span><div class="ccl__nm">'+P[s.k][0]+'</div><div class="ccl__tp">'+P[s.k][1]+'</div><div class="ccl__pr" hidden><div class="ccl__bar"><i></i><u></u></div><div class="ccl__lg"><span>50 мин контента</span><span>10 мин вопросы</span></div><div class="ccl__mn"></div></div></div></div>'}).join('')
+    $('cards').innerHTML=l.map(function(s){return'<div class="ccl__c" data-t="'+s.t+'"><div class="ccl__ph"><img src="'+cover(s.k)+'" alt="'+P[s.k][0]+'" loading="lazy"><span class="ccl__tag" hidden></span></div><div class="ccl__in"><span class="ccl__tm">'+hm(s.t)+'</span><div class="ccl__nm">'+P[s.k][0]+'</div><div class="ccl__tp">'+P[s.k][1]+'</div><div class="ccl__pr" hidden><div class="ccl__bar"><i></i><u></u></div><div class="ccl__lg"><span><em>50 мин контента</em><q>Контент</q></span><span><em>10 мин вопросы</em><q>Вопросы</q></span></div><div class="ccl__mn"></div></div></div></div>'}).join('')
       +(n<PER_DAY?'<div class="ccl__soon" style="--d:'+(4-n%4)+';--m:'+(2-n%2)+'"><b>'+(n?'Ещё спикеры этого дня':'Спикеров этого дня объявим скоро')+'</b><span>Имена и&nbsp;время появятся здесь</span></div>':'');
   }
 
@@ -203,7 +205,7 @@
       c.querySelector('.ccl__bar i').style.width=Math.max(0,Math.min(100,(t-s.t)/H*100))+'%';
       var g=c.querySelectorAll('.ccl__lg span');g[0].className=L&&!q?'hot':'';g[1].className=L&&q?'hot':'';
       var el=Math.max(1,Math.floor((t-s.t)/MIN));
-      put(c.querySelector('.ccl__mn'),L?'Идёт '+el+'&nbsp;мин · до&nbsp;конца '+(60-el||1)+'&nbsp;мин':X?'Будет в&nbsp;записи':'Начало в&nbsp;'+hm(s.t));
+      put(c.querySelector('.ccl__mn'),L?'<em>Идёт '+el+'&nbsp;мин · до&nbsp;конца</em><q>До&nbsp;конца</q> '+(60-el||1)+'&nbsp;мин':X?'Будет в&nbsp;записи':'Начало в&nbsp;'+hm(s.t));
       if(L&&!v){v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.src=B+s.k+'/'+s.k+'_loop.mp4?v=1';
         v.addEventListener('playing',function(){v.classList.add('ok')});c.querySelector('.ccl__ph img').after(v);var p=v.play();if(p&&p.catch)p.catch(function(){})}
       else if(L&&v.paused){var p2=v.play();if(p2&&p2.catch)p2.catch(function(){})}
