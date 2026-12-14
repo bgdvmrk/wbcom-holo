@@ -236,7 +236,7 @@
       document.body.appendChild(chip);void chip.offsetWidth;
     }
     if(chip._t!==s.t){chip._t=s.t;chip.querySelector('img').src=cover(s.k);chip.querySelector('.ccl-chip__n').textContent=P[s.k][0];chip.querySelector('em').textContent='до '+hm(s.e)}
-    chip.querySelector('.ccl-chip__l span').textContent=q?'Вопросы спикеру':'Сейчас в эфире';
+    chip.querySelector('.ccl-chip__l span').textContent=q?'Вопросы спикеру':window.innerWidth<640?'В эфире':'Сейчас в эфире';
     chip.classList.toggle('q',!!q);chip.classList.add('show');
   }
   // не перекрываем всплывашку «Новая регистрация»
