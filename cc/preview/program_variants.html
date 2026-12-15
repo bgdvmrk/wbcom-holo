@@ -1,0 +1,89 @@
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Программа — варианты (тест)</title>
+<link rel=stylesheet href="https://static.tildacdn.com/css/fonts-tildasans.css">
+<body>
+<div class=lbl>Вариант A — «Афиша»: весь состав обложками</div><section class=pg id=A></section>
+<div class=lbl>Вариант B — «Агенда»: строгий список, как программа большой конференции</div><section class=pg id=Bv></section>
+<div class=lbl>Вариант C — «Сетка + состав»: подтверждённые эфиры крупно, остальные лицами</div><section class=pg id=C></section>
+<style>
+body{margin:0;background:#0d0d0d;color:#fff;font-family:'TildaSans',Arial,sans-serif}
+*{box-sizing:border-box}
+.lbl{background:#fff;color:#000;font:600 14px/1 Arial;padding:10px 20px;position:sticky;top:0;z-index:5}
+.pg{max-width:1200px;margin:0 auto;padding:56px 20px 64px}
+.hd{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.tt{font-size:50px;line-height:1.05;font-weight:300;letter-spacing:-3px;text-transform:uppercase;background:linear-gradient(0turn,#6b6b6b,#ececec);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pill{background:linear-gradient(90deg,#d8341c,#f0683c);border-radius:999px;padding:8px 16px;font-size:15px;font-weight:700;letter-spacing:.6px;text-transform:uppercase}
+.stats{display:flex;gap:0;margin:28px 0 34px;border-top:1px solid #262626;border-bottom:1px solid #262626}
+.stats div{flex:1;padding:18px 0 16px;border-left:1px solid #262626;padding-left:20px}.stats div:first-child{border-left:0;padding-left:0}
+.stats b{display:block;font-size:40px;line-height:1;font-weight:700;letter-spacing:-1px}.stats span{display:block;margin-top:6px;color:#9a9a9a;font-size:14px}
+.tg{color:#ff8a5c;font-size:14px;text-decoration:none}
+.tg:hover{text-decoration:underline}
+/* A */
+.ga{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.ca{background:#161616;border-radius:16px;overflow:hidden;position:relative}
+.ca .ph{aspect-ratio:426/540;background-size:cover;background-position:50% 30%}
+.ca .ch{position:absolute;top:10px;left:10px;font-size:13px;font-weight:700;padding:5px 10px;border-radius:999px;background:#fff;color:#111}
+.ca .ch.s{background:rgba(0,0,0,.55);color:#ddd;font-weight:600;backdrop-filter:blur(6px)}
+.ca .bd{padding:12px 14px 16px}.ca .nm{font-size:17px;font-weight:700;line-height:1.15}
+.ca .rg{color:#ff8a5c;font-weight:700;font-size:14px;margin:6px 0 4px}.ca .tp{color:#bdbdbd;font-size:13px;line-height:1.35}
+/* B */
+.rb{display:grid;grid-template-columns:150px 64px 1fr 220px;gap:20px;align-items:center;padding:20px 0;border-top:1px solid #222}
+.rb:last-child{border-bottom:1px solid #222}
+.rb .wh b{display:block;font-size:26px;font-weight:700;letter-spacing:-.5px}.rb .wh span{color:#9a9a9a;font-size:14px}
+.rb .wh.s b{font-size:16px;color:#bbb;font-weight:600}
+.av{width:64px;height:64px;border-radius:50%;background-size:cover;box-shadow:0 0 0 2px #d8341c}
+.rb .nm{font-size:20px;font-weight:700}.rb .tp{color:#cfcfcf;font-size:16px;line-height:1.35;margin-top:4px}
+.rb .rg b{display:block;color:#ff8a5c;font-size:18px;font-weight:700}.rb .rg span{color:#8d8d8d;font-size:13px;line-height:1.3;display:block;margin-top:3px}
+.dsep{margin:30px 0 4px;font-size:15px;text-transform:uppercase;letter-spacing:1.5px;color:#ff8a5c;font-weight:700}
+/* C */
+.gc{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.cc{background:#161616;border-radius:16px;overflow:hidden}
+.cc .ph{aspect-ratio:1/1;background-size:cover;background-position:50% 25%;position:relative}
+.cc .ch{position:absolute;left:10px;bottom:10px;background:#fff;color:#111;font-weight:700;font-size:14px;padding:6px 11px;border-radius:999px}
+.cc .bd{padding:14px 16px 18px}.cc .nm{font-size:18px;font-weight:700}.cc .tp{color:#cfcfcf;font-size:14px;line-height:1.35;margin-top:6px}
+.more{margin-top:34px;display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.mi{text-align:center}.mi .av{width:96px;height:96px;margin:0 auto 10px}.mi .nm{font-size:15px;font-weight:700}.mi .rg{color:#ff8a5c;font-size:13px;font-weight:700;margin-top:3px}
+.h3{font-size:22px;font-weight:700;margin:40px 0 4px}.sub{color:#9a9a9a;font-size:14px}
+@media(max-width:900px){.ga{grid-template-columns:repeat(2,1fr);gap:12px}.gc{grid-template-columns:repeat(2,1fr);gap:12px}.more{grid-template-columns:repeat(3,1fr)}
+.tt{font-size:34px;letter-spacing:-2px}.stats b{font-size:28px}.stats div{padding-left:12px}.stats span{font-size:12px}
+.rb{grid-template-columns:56px 1fr;gap:6px 14px;align-items:start}.rb .av{width:56px;height:56px;grid-row:1/4}.rb .wh{grid-column:2}.rb .wh b{font-size:18px;display:inline}.rb .wh span{margin-left:6px}
+.rb .inf{grid-column:2}.rb .rg{grid-column:2}.rb .nm{font-size:18px}.rb .tp{font-size:15px}}
+</style>
+<script>
+var B='https://bgdvmrk.github.io/wbcom-holo/cc/';
+// k, имя, @tg, время [день,час] или null, тема, цифра, пояснение (цифры — с карточек «Спикеры» на сайте)
+var S=[
+['filippov','Илья Филиппов','moremarketingisaid',[24,12],'Блокировки Claude и жизнь после них: как собрать бизнес, который работает без команды','70+ ИИ-агентов','вместо команды из 28 человек',5],
+['voronkov','Артём Воронков','artemvoronkov',[24,17],'YouTube, Claude-монтаж и Telegram: +10 000 подписчиков за 2 месяца и как на этом зарабатывать','58,5 млн ₽ с канала','200+ заявок в неделю',2],
+['mikhalna','Арина Михална','arinamikhalna',[25,11],'Как вести блог и стабильно расти в соцсетях с помощью Claude в 2027','1,5 млн ₽ за ноябрь','продаж с блога, который ведёт с Claude',2],
+['ffring','Денис Ффринг','aiffring',[25,15],'Контент-завод ver. 2027: как агенты делают контент во всех форматах за копейки','3 000+ заявок за месяц','с контента от ИИ-агентов',2],
+['pshinnik','Кирилл Пшинник','k_pshinnik',null,'AI-native компания: как перестроить бизнес вокруг искусственного интеллекта. Опыт «Зерокодера»','15+ млн ₽ за полгода','принёс ИИ-агент на сайте «Зерокодера»',4],
+['zamesin','Иван Замесин','',null,'','13 000 учеников','8 внутренних систем с ИИ вместо подрядчиков',1],
+['volosyankov','Николай Волосянков','',null,'','$40 874 за ноябрь','выручка ИИ-генератора комиксов, сделанного в одиночку',3],
+['churilova','Алина Чурилова','alina_neurolady',null,'ИИ-агенты и автоматизация бизнеса: как создать команду цифровых сотрудников','68 000 подписчиков','собирает из ИИ-агентов отделы продаж и поддержки',1],
+['chibisov','Александр Чибисов','aidivision',null,'Автоматизация и создание интеллектуальных бизнес-ассистентов','50+ крупных проектов','клиенты — «Газпром нефть» и ПИК',2],
+['grishin','Эдвард Гришин','edvardgrishin27',null,'','13 лет топ-менеджером','Яндекс Маркет, Купер, Технопарк',1]];
+function cv(s){return B+s[0]+'/'+s[0]+'_cover.webp?v='+s[7]}
+function av(s){return B+'ava/'+s[0]+'_ava.webp?v=10'}
+function tg(s){return s[2]?'<a class=tg target=_blank href="https://t.me/'+s[2]+'">@'+s[2]+'</a>':''}
+function tp(s){return s[4]||s[6]}
+function when(s){return s[3]?s[3][0]+' декабря, '+s[3][1]+':00':''}
+var timed=S.filter(function(s){return s[3]}),rest=S.filter(function(s){return !s[3]});
+function head(){return '<div class=hd><div class=tt>Программа</div><div class=pill>24–26 декабря</div></div>'+
+'<div class=stats><div><b>'+S.length+'</b><span>спикеров в программе</span></div><div><b>3</b><span>дня прямых эфиров</span></div><div><b>60 мин</b><span>каждый эфир: 50 минут контента и 10 вопросов</span></div></div>'}
+// A
+document.getElementById('A').innerHTML=head()+'<div class=ga>'+S.map(function(s){return '<div class=ca><div class=ph style="background-image:url('+cv(s)+')"></div>'+
+(s[3]?'<div class=ch>'+s[3][0]+' дек · '+s[3][1]+':00</div>':'<div class="ch s">24–26 дек</div>')+
+'<div class=bd><div class=nm>'+s[1]+'</div><div class=rg>'+s[5]+'</div><div class=tp>'+tp(s)+'</div></div></div>'}).join('')+'</div>';
+// B
+function rowB(s){return '<div class=rb><div class="wh'+(s[3]?'':' s')+'">'+(s[3]?'<b>'+s[3][1]+':00</b><span>'+s[3][0]+' декабря</span>':'<b>Время скоро</b>')+'</div>'+
+'<div class=av style="background-image:url('+av(s)+')"></div><div class=inf><div class=nm>'+s[1]+'</div>'+tg(s)+'<div class=tp>'+tp(s)+'</div></div>'+
+'<div class=rg><b>'+s[5]+'</b><span>'+s[6]+'</span></div></div>'}
+document.getElementById('Bv').innerHTML=head()+'<div class=dsep>24 декабря</div>'+timed.filter(function(s){return s[3][0]==24}).map(rowB).join('')+
+'<div class=dsep>25 декабря</div>'+timed.filter(function(s){return s[3][0]==25}).map(rowB).join('')+
+'<div class=dsep>Тоже выступают · 24–26 декабря</div>'+rest.map(rowB).join('');
+// C
+document.getElementById('C').innerHTML=head()+'<div class=gc>'+timed.map(function(s){return '<div class=cc><div class=ph style="background-image:url('+cv(s)+')"><div class=ch>'+when(s)+'</div></div>'+
+'<div class=bd><div class=nm>'+s[1]+'</div>'+tg(s)+'<div class=tp>'+s[4]+'</div></div></div>'}).join('')+'</div>'+
+'<div class=h3>И ещё '+rest.length+' спикеров</div><div class=sub>Время их эфиров добавим в сетку на этой неделе</div><div class=more>'+
+rest.map(function(s){return '<div class=mi><div class=av style="background-image:url('+av(s)+')"></div><div class=nm>'+s[1]+'</div><div class=rg>'+s[5]+'</div></div>'}).join('')+'</div>';
+</script>
