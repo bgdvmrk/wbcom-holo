@@ -98,7 +98,7 @@ if(mm){var f=Date.parse(decodeURIComponent(mm[1])+'+03:00');if(!isNaN(f)){off=f-
 function now(){return Date.now()+off}
 function ms(d,h){return Date.UTC(2026,11,d,h-3)}
 function hm(t){var q=new Date(t+3*H);return q.getUTCHours()+':'+('0'+q.getUTCMinutes()).slice(-2)}
-function dur(t){var n=Math.max(1,Math.ceil(t/MIN));if(n<60)return n+'&nbsp;мин';var h=Math.floor(n/60),r=n%60;return h+'&nbsp;ч'+(r?' '+r+'&nbsp;мин':'')}
+function dur(t){var n=Math.max(1,Math.ceil(t/MIN));if(n<60)return n+'&nbsp;мин';var h=Math.floor(n/60),r=n%60;return h+'&nbsp;ч'+(r?'&nbsp;'+r+'&nbsp;мин':'')}
 function e(t){return String(t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 function ty(t){return e(t).replace(/(^|[\s(«])([а-яёА-ЯЁa-zA-Z]{1,2}|ver\.|—|–) /g,'$1$2&nbsp;').replace(/(\d) (\d{3})/g,'$1&nbsp;$2')}
 function put(el,h){if(el._h!==h){el._h=h;el.innerHTML=h}}
