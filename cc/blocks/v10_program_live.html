@@ -1,0 +1,254 @@
+<!-- cc-live-schedule: программа claudeconf.ru, которая сама оживает в дни эфиров (24–26.12, МСК). Править только массивы SLOTS и NOTIME.
+     Проверка: ?ccl_t=2026-12-24T17:24 — подставное время; в этом режиме видны и слоты из DRAFT (ещё не подтверждены, посетителям не показываются). -->
+<div id="ccpr" class="ccl">
+  <div class="ccl__run" hidden><div></div></div>
+  <div class="ccl__wrap">
+    <div class="ccl__head">
+      <div class="ccl__title">Программа</div>
+      <div class="ccl__pill">24–26 декабря</div>
+      <div class="ccl__clk" hidden></div>
+    </div>
+    <div class="ccl__lead">Время московское. Каждый эфир&nbsp;— час: 50&nbsp;минут контента и&nbsp;10&nbsp;минут вопросов спикеру.</div>
+    <div class="ccl__tabs" role="tablist"></div>
+    <div class="ccl__day" hidden><span></span><div class="ccl__track"><i></i></div></div>
+    <button type="button" class="ccl__fold" hidden></button>
+    <div class="ccl__cards"></div>
+    <div class="ccl__nt"></div>
+  </div>
+</div>
+<style>
+#ccpr{--g:linear-gradient(115.2deg,#F07A45 0%,#D70620 30%,#DC3025 64%,#9E1C17 100%);background:#0d0d0d;color:#fff;font-family:var(--t-text-font,Arial);padding:50px 0}
+#ccpr *{box-sizing:border-box}
+#ccpr [hidden]{display:none!important}
+#ccpr .ccl__run{height:40px;background:var(--g);overflow:hidden;margin-bottom:34px}
+#ccpr .ccl__run div{display:inline-block;white-space:nowrap;font-size:15px;line-height:40px;font-weight:600;animation:cclRun 40s linear infinite;will-change:transform}
+#ccpr .ccl__run b{font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+#ccpr .ccl__run s{text-decoration:none;opacity:.55;margin:0 20px}
+@keyframes cclRun{to{transform:translateX(-50%)}}
+#ccpr .ccl__wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+#ccpr .ccl__head{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+#ccpr .ccl__title{font-family:var(--t-headline-font,Arial);font-size:50px;line-height:1.05;font-weight:300;letter-spacing:-3.2px;text-transform:uppercase;background:linear-gradient(0turn,#6b6b6b 0%,#ececec 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+#ccpr .ccl__pill{background:linear-gradient(90deg,#d8341c,#f0683c);border-radius:999px;padding:8px 16px;font-size:15px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;white-space:nowrap}
+#ccpr .ccl__clk{margin-left:auto;font-size:15px;font-weight:600;border:1px solid rgba(255,255,255,.18);border-radius:99px;padding:8px 16px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#ccpr .ccl__lead{margin-top:18px;font-size:16px;line-height:1.4;color:#9a9a9a}
+#ccpr .ccl__tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+#ccpr .ccl__tab{height:56px;border:0;border-radius:16px;background:#171717;color:#9a9a9a;font:400 18px/1 var(--t-text-font,Arial);display:flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;transition:background .2s,color .2s}
+#ccpr .ccl__tab:hover{background:#202020;color:#fff}
+#ccpr .ccl__tab.on{background:var(--g);color:#fff;font-weight:700}
+#ccpr .ccl__tab:focus-visible,#ccpr .ccl__fold:focus-visible{outline:2px solid #ff7a4d;outline-offset:3px}
+.ccl-dot{width:8px;height:8px;border-radius:50%;background:#fff;flex:none;animation:cclPulse 1.4s ease-in-out infinite}
+#ccpr .ccl__tab:not(.on) .ccl-dot{background:#DC3025}
+@keyframes cclPulse{50%{opacity:.35}}
+#ccpr .ccl__day{display:flex;align-items:center;gap:16px;margin-top:18px;font-size:16px;color:rgba(255,255,255,.6);white-space:nowrap}
+#ccpr .ccl__day b{color:#fff;font-weight:600}
+#ccpr .ccl__track{flex:1;height:5px;border-radius:5px;background:#222;overflow:hidden}
+#ccpr .ccl__track i{display:block;height:100%;width:0;background:linear-gradient(90deg,#F07A45,#D70620 50%,#DC3025);transition:width 1s}
+#ccpr .ccl__fold{width:100%;margin-top:14px;padding:13px 16px;border:1px solid rgba(255,255,255,.12);border-radius:14px;background:#141414;color:rgba(255,255,255,.75);font:500 14px/1.2 var(--t-text-font,Arial);text-align:left;cursor:pointer}
+#ccpr .ccl__cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:20px}
+#ccpr .ccl__c{position:relative;border-radius:20px;background:#141414;padding:8px 8px 16px;min-width:0;display:flex;flex-direction:column;transition:opacity .4s}
+#ccpr .ccl__c:before{content:'';position:absolute;inset:0;border-radius:20px;opacity:0;transition:opacity .5s;pointer-events:none;background:radial-gradient(120% 90% at 50% 100%,rgba(220,48,37,.30),rgba(220,48,37,.06) 60%,transparent);box-shadow:inset 0 0 0 2px #F0683C,0 0 30px rgba(220,48,37,.55)}
+#ccpr .ccl__c.live:before{opacity:1}
+#ccpr .ccl__c.past{opacity:.45}
+#ccpr .ccl__ph{position:relative;aspect-ratio:227/250;border-radius:14px;overflow:hidden;background:#d8341c}
+#ccpr .ccl__ph img,#ccpr .ccl__ph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;display:block;transition:filter .5s,opacity .5s}
+#ccpr .ccl__ph video{opacity:0}
+#ccpr .ccl__c.live video.ok{opacity:1}
+#ccpr .today .ccl__c:not(.live):not(.past) .ccl__ph img{filter:brightness(.72)}
+#ccpr .ccl__c.past .ccl__ph img{filter:grayscale(1)}
+#ccpr .ccl__tag{position:absolute;left:9px;bottom:9px;border-radius:7px;font-size:13px;line-height:26px;font-weight:700;padding:0 9px;display:flex;align-items:center;gap:7px;background:rgba(13,13,13,.82);white-space:nowrap}
+#ccpr .live .ccl__tag{background:#D70620;text-transform:uppercase;letter-spacing:.4px;box-shadow:0 0 0 1.5px rgba(255,255,255,.85)}
+#ccpr .ccl__in{position:relative;padding:12px 6px 0;display:flex;flex-direction:column;flex:1}
+#ccpr .ccl__tm{align-self:flex-start;background:#fff;color:#0a0a0b;border-radius:5px;font-size:14px;font-weight:600;line-height:22px;padding:0 7px}
+#ccpr .ccl__nm{font-size:20px;font-weight:700;letter-spacing:-.3px;line-height:1.2;margin-top:8px}
+#ccpr .ccl__tp{font-size:14.5px;line-height:1.36;margin-top:6px;color:#d9d9d9}
+#ccpr .ccl__pr{margin-top:auto;padding-top:14px}
+#ccpr .ccl__bar{position:relative;height:7px;border-radius:7px;background:#2b2b2b;overflow:hidden}
+#ccpr .ccl__bar i{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,#F07A45,#DC3025);transition:width 1s}
+#ccpr .ccl__bar u{position:absolute;left:83.33%;top:0;bottom:0;width:3px;margin-left:-1.5px;background:#141414}
+#ccpr .ccl__lg{display:flex;justify-content:space-between;gap:6px;font-size:12px;margin-top:6px;color:rgba(255,255,255,.55);white-space:nowrap}
+#ccpr .ccl__lg .hot{color:#FF8A5C;font-weight:700}
+#ccpr .ccl__mn{font-size:13.5px;line-height:1.3;color:rgba(255,255,255,.8);margin-top:6px;font-variant-numeric:tabular-nums}
+#ccpr em{font-style:normal}#ccpr q{display:none;quotes:none}
+#ccpr .ccl__soon{grid-column:span var(--d);border:1px dashed #333;border-radius:20px;min-height:150px;padding:26px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+#ccpr .ccl__soon b{font-size:20px;line-height:1.25;font-weight:600}
+#ccpr .ccl__soon span{font-size:15px;line-height:1.4;color:#9a9a9a}
+#ccpr .ccl__nt{margin-top:34px}
+#ccpr .ccl__nh{font-size:18px;font-weight:600;padding-bottom:14px;border-bottom:1px solid #2a2a2a}
+#ccpr .ccl__ng{display:grid;grid-template-columns:repeat(3,1fr);column-gap:24px}
+#ccpr .ccl__n{display:flex;gap:14px;align-items:flex-start;padding:20px 0}
+#ccpr .ccl__n i{flex:0 0 46px;height:46px;border-radius:50%;background:#d8341c 50%/cover no-repeat;box-shadow:0 0 0 2px #d8341c}
+#ccpr .ccl__n b{display:block;font-size:17px;font-weight:600;line-height:1.2}
+#ccpr .ccl__n div>span{display:block;margin-top:6px;font-size:14.5px;line-height:1.4;color:#d9d9d9}
+.ccl-chip{position:fixed;left:50%;bottom:18px;z-index:980;width:min(600px,calc(100vw - 32px));box-sizing:border-box;transform:translate(-50%,160%);visibility:hidden;transition:transform .45s cubic-bezier(.2,.9,.3,1.1),visibility 0s .45s,bottom .35s;display:flex;align-items:center;gap:12px;padding:8px;border-radius:99px;background:rgba(20,20,20,.95);box-shadow:0 0 0 1px rgba(240,122,69,.5),0 14px 40px rgba(0,0,0,.6);font-family:var(--t-text-font,Arial);color:#fff}
+.ccl-chip.show{transform:translate(-50%,0);visibility:visible;transition:transform .45s cubic-bezier(.2,.9,.3,1.1),bottom .35s}
+.ccl-chip img{flex:0 0 46px;width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:50% 22%;box-shadow:0 0 0 2px #DC3025;margin-left:2px}
+.ccl-chip__t{min-width:0;flex:1}
+.ccl-chip__l{font-size:11.5px;line-height:1.3;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:#F07A45;display:flex;gap:6px;align-items:center;white-space:nowrap}
+.ccl-chip__l .ccl-dot{background:#DC3025}
+.ccl-chip__l em{font-style:normal;text-transform:none;letter-spacing:0;color:rgba(255,255,255,.6)}
+.ccl-chip__n{font-size:18px;line-height:1.2;font-weight:700;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ccl-chip a,.ccl-chip a:visited{flex:none;height:46px;border-radius:99px;background:linear-gradient(115.2deg,#F07A45 0%,#D70620 30%,#DC3025 64%,#9E1C17 100%);padding:0 24px;font-size:15px;font-weight:700;display:flex;align-items:center;color:#fff!important;text-decoration:none}
+.ccl-chip button{flex:0 0 30px;height:30px;border:0;border-radius:50%;background:rgba(255,255,255,.08);color:rgba(255,255,255,.65);font-size:17px;line-height:30px;padding:0;cursor:pointer}
+@media (max-width:1199px){#ccpr .ccl__wrap{max-width:960px}#ccpr .ccl__title{font-size:37px;letter-spacing:-2.2px}#ccpr .ccl__cards{gap:12px}#ccpr .ccl__nm{font-size:18px}#ccpr .ccl__lg{font-size:11px}}
+@media (max-width:639px){
+  #ccpr{padding:30px 0}
+  #ccpr .ccl__run{height:36px;margin-bottom:24px}#ccpr .ccl__run div{font-size:14px;line-height:36px}
+  #ccpr .ccl__wrap{max-width:400px;padding:0 16px}
+  #ccpr .ccl__head{gap:10px}
+  #ccpr .ccl__title{font-size:35px;letter-spacing:-.8px}
+  #ccpr .ccl__pill{font-size:12px;padding:6px 12px}
+  #ccpr .ccl__clk{margin-left:0;font-size:13px;padding:6px 12px}
+  #ccpr .ccl__lead{font-size:13.5px;margin-top:14px}
+  #ccpr .ccl__tabs{gap:6px;margin-top:16px}
+  #ccpr .ccl__tab{height:44px;border-radius:13px;font-size:15px;gap:6px}
+  #ccpr .ccl__day{font-size:13.5px;gap:10px;margin-top:14px}
+  #ccpr .ccl__cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+  #ccpr .ccl__c{border-radius:17px;padding:6px 6px 12px}#ccpr .ccl__c:before,#ccpr .ccl__soon{border-radius:17px}
+  #ccpr .ccl__ph{border-radius:12px}
+  #ccpr .ccl__tag{left:6px;bottom:6px;font-size:11px;line-height:23px;padding:0 7px;gap:5px}#ccpr .live .ccl__tag{letter-spacing:0}
+  #ccpr .ccl__in{padding:10px 4px 0}
+  #ccpr .ccl__nm{font-size:16px;margin-top:7px}
+  #ccpr .ccl__tp{font-size:13px;line-height:1.32}
+  #ccpr .ccl__c em{display:none}#ccpr .ccl__c q{display:inline}
+  #ccpr .ccl__lg{font-size:11.5px}
+  #ccpr .ccl__mn{font-size:12px}
+  #ccpr .ccl__soon{grid-column:span var(--m);min-height:110px;padding:16px}
+  #ccpr .ccl__soon b{font-size:16px}#ccpr .ccl__soon span{font-size:13px}
+  #ccpr .ccl__ng{grid-template-columns:1fr}#ccpr .ccl__n{padding:16px 0 0}#ccpr .ccl__nh{font-size:16px}
+  .ccl-chip{bottom:12px;gap:10px;width:calc(100vw - 24px)}
+  .ccl-chip.q em{display:none}
+  .ccl-chip__n{font-size:16px}.ccl-chip__l{font-size:10.5px;letter-spacing:.3px}
+  .ccl-chip a,.ccl-chip a:visited{padding:0 16px;height:44px;font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){#ccpr *,.ccl-chip,.ccl-chip *{animation:none!important;transition:none!important}}
+</style>
+<script>
+(function(){
+  var B='https://bgdvmrk.github.io/wbcom-holo/cc/',WATCH='https://t.me/claudeconfbot?start=live';
+  var P={
+    voronkov:['Артём Воронков','YouTube, Claude-монтаж и&nbsp;Telegram: +10&nbsp;000 подписчиков за&nbsp;2&nbsp;месяца и&nbsp;как на&nbsp;этом зарабатывать',2],
+    mikhalna:['Арина Михална','Как вести блог и&nbsp;стабильно расти в&nbsp;соцсетях с&nbsp;помощью Claude в&nbsp;2027',2],
+    ffring:['Денис Ффринг','Контент-завод ver.&nbsp;2027: как агенты делают контент во&nbsp;всех форматах за&nbsp;копейки',2],
+    pshinnik:['Кирилл Пшинник','AI-native компания: как перестроить бизнес вокруг искусственного интеллекта. Опыт «Зерокодера»',4],
+    churilova:['Алина Чурилова','ИИ-агенты и&nbsp;автоматизация бизнеса: как создать команду цифровых сотрудников',1],
+    chibisov:['Александр Чибисов','Автоматизация и&nbsp;создание интеллектуальных <span style="white-space:nowrap">бизнес-ассистентов</span>',2],
+    grishin:['Эдвард Гришин','Тему объявим скоро',1],
+    filippov:['Илья Филиппов','Блокировки Claude и&nbsp;жизнь после них: как собрать бизнес, который работает без команды',3]
+  };
+  // [день декабря, час, спикер] — только подтверждённое время
+  var SLOTS=[[24,12,'filippov'],[24,17,'voronkov'],[25,11,'mikhalna'],[25,15,'ffring']];
+  // не подтверждено: видно только при проверке с ?ccl_t=
+  var DRAFT=[[24,16,'churilova'],[24,18,'grishin'],[25,14,'chibisov']];
+  // тема есть, времени пока нет
+  var NOTIME=['pshinnik','churilova','chibisov'];
+  var DAYS=[24,25,26],MIN=60000,H=3600000,PER_DAY=8;
+  var root=document.getElementById('ccpr');if(!root||root._ccl)return;root._ccl=1;
+  var $=function(c){return root.querySelector('.ccl__'+c)};
+  var off=0,m=location.search.match(/[?&]ccl_t=([^&]+)/),fake=false;
+  if(m){var f=Date.parse(decodeURIComponent(m[1])+'+03:00');if(!isNaN(f)){off=f-Date.now();fake=true}}
+  if(fake)SLOTS=SLOTS.concat(DRAFT);
+  function now(){return Date.now()+off}
+  function ms(d,h){return Date.UTC(2026,11,d,h-3)}
+  function hm(t){var q=new Date(t+3*H);return q.getUTCHours()+':'+('0'+q.getUTCMinutes()).slice(-2)}
+  function dur(t){var n=Math.max(1,Math.ceil(t/MIN));if(n<60)return n+' мин';var h=Math.floor(n/60),r=n%60;return h+' ч'+(r?' '+r+' мин':'')}
+  function cover(k){return B+k+'/'+k+'_cover.webp?v='+P[k][2]}
+  function put(e,h){if(e._h!==h){e._h=h;e.innerHTML=h}}
+  var S=SLOTS.map(function(x){return{d:x[0],t:ms(x[0],x[1]),e:ms(x[0],x[1]+1),k:x[2]}}).sort(function(a,b){return a.t-b.t});
+  var day=null,picked=false,autoDay=null,unfold=false,chip=null,closed=null;
+
+  $('tabs').innerHTML=DAYS.map(function(d){return'<button type="button" class="ccl__tab" role="tab" data-d="'+d+'"><span>'+d+' декабря</span></button>'}).join('');
+  $('tabs').addEventListener('click',function(e){var b=e.target.closest('.ccl__tab');if(b){picked=true;show(+b.dataset.d);tick()}});
+  $('fold').addEventListener('click',function(){unfold=true;tick()});
+  (function(){
+    var used=S.map(function(s){return s.k}),l=NOTIME.filter(function(k){return used.indexOf(k)<0});
+    $('nt').hidden=!l.length;
+    $('nt').innerHTML='<div class="ccl__nh">Время объявим скоро</div><div class="ccl__ng">'+l.map(function(k){return'<div class="ccl__n"><i style="background-image:url('+B+'ava/'+k+'_ava'+(k==='churilova'?'2':'')+'.webp)"></i><div><b>'+P[k][0]+'</b><span>'+P[k][1]+'</span></div></div>'}).join('')+'</div>';
+  })();
+
+  function show(d){
+    if(day===d)return;day=d;unfold=false;
+    [].forEach.call(root.querySelectorAll('.ccl__tab'),function(b){var on=+b.dataset.d===d;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
+    var l=S.filter(function(s){return s.d===d}),n=l.length;
+    $('cards').innerHTML=l.map(function(s){return'<div class="ccl__c" data-t="'+s.t+'"><div class="ccl__ph"><img src="'+cover(s.k)+'" alt="'+P[s.k][0]+'" loading="lazy"><span class="ccl__tag" hidden></span></div><div class="ccl__in"><span class="ccl__tm">'+hm(s.t)+'</span><div class="ccl__nm">'+P[s.k][0]+'</div><div class="ccl__tp">'+P[s.k][1]+'</div><div class="ccl__pr" hidden><div class="ccl__bar"><i></i><u></u></div><div class="ccl__lg"><span><em>50 мин контента</em><q>Контент</q></span><span><em>10 мин вопросы</em><q>Вопросы</q></span></div><div class="ccl__mn"></div></div></div></div>'}).join('')
+      +(n<PER_DAY?'<div class="ccl__soon" style="--d:'+(4-n%4)+';--m:'+(2-n%2)+'"><b>'+(n?'Ещё спикеры этого дня':'Спикеров этого дня объявим скоро')+'</b><span>Имена и&nbsp;время появятся здесь</span></div>':'');
+  }
+
+  function tick(){
+    var t=now(),live=null,next=null,today=null;
+    DAYS.forEach(function(d){if(t>=ms(d,0)&&t<ms(d,24))today=d});
+    S.forEach(function(s){if(t>=s.t&&t<s.e)live=s;if(!next&&s.t>t)next=s});
+    var auto=today||(t<ms(24,0)?24:26);
+    if(autoDay!==auto){autoDay=auto;if(!picked||today)show(auto)}
+    var q=live&&t-live.t>=50*MIN;
+
+    [].forEach.call(root.querySelectorAll('.ccl__tab'),function(b){var on=live&&live.d===+b.dataset.d,x=b.querySelector('.ccl-dot');if(on&&!x)b.insertAdjacentHTML('beforeend','<i class="ccl-dot"></i>');if(!on&&x)x.remove()});
+    var clk=$('clk');clk.hidden=!today;if(today)put(clk,today+' декабря, '+hm(t)+' мск');
+
+    // полоса дня
+    var dl=S.filter(function(s){return s.d===today}),bar=$('day');bar.hidden=!(today&&today===day&&dl.length);
+    if(!bar.hidden){
+      var a=dl[0].t,b=dl[dl.length-1].e;
+      put(bar.firstChild,t<a?'Старт в&nbsp;<b>'+hm(a)+'</b>, через '+dur(a-t):t>=b?'Эфиры дня <b>завершены</b>':'Сегодня в&nbsp;эфире <b>'+hm(a)+'–'+hm(b)+'</b>');
+      bar.querySelector('i').style.width=Math.max(0,Math.min(100,(t-a)/(b-a)*100))+'%';
+    }
+
+    // карточки: до 24 декабря — обычная программа без пометок
+    var on=t>=ms(24,0),past=0,dayOver=dl.length&&t>=dl[dl.length-1].e,small=window.innerWidth<640;
+    $('cards').classList.toggle('today',day===today);
+    var cs=[].slice.call(root.querySelectorAll('.ccl__c')),pastN=cs.filter(function(c){return t>=+c.dataset.t+H}).length;
+    cs.forEach(function(c){
+      var s=S.filter(function(x){return x.t===+c.dataset.t})[0],L=s===live,X=t>=s.e,N=s===next&&s.d===today,v=c.querySelector('video');
+      c.classList.toggle('live',L);c.classList.toggle('past',X);
+      if(X)past++;
+      c.hidden=small&&day===today&&!dayOver&&!unfold&&X&&past<pastN;   // на телефоне прошедшие свёрнуты, последний виден
+      var tag=c.querySelector('.ccl__tag'),w=L?'<i class="ccl-dot"></i>'+(q?'Вопросы спикеру':'В эфире'):X?'Прошло':N?'Далее · через '+dur(s.t-t):'';
+      tag.hidden=!w;put(tag,w);
+      var pr=c.querySelector('.ccl__pr');pr.hidden=!(on&&s.d===today||X);
+      c.querySelector('.ccl__bar i').style.width=Math.max(0,Math.min(100,(t-s.t)/H*100))+'%';
+      var g=c.querySelectorAll('.ccl__lg span');g[0].className=L&&!q?'hot':'';g[1].className=L&&q?'hot':'';
+      var el=Math.max(1,Math.floor((t-s.t)/MIN));
+      put(c.querySelector('.ccl__mn'),L?'<em>Идёт '+el+'&nbsp;мин · до&nbsp;конца</em><q>До&nbsp;конца</q> '+(60-el||1)+'&nbsp;мин':X?'Будет в&nbsp;записи':'Начало в&nbsp;'+hm(s.t));
+      if(L&&!v){v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.src=B+s.k+'/'+s.k+'_loop.mp4?v=1';
+        v.addEventListener('playing',function(){v.classList.add('ok')});c.querySelector('.ccl__ph img').after(v);var p=v.play();if(p&&p.catch)p.catch(function(){})}
+      else if(L&&v.paused){var p2=v.play();if(p2&&p2.catch)p2.catch(function(){})}
+      else if(!L&&v)v.remove();
+    });
+    var fo=$('fold'),hid=cs.filter(function(c){return c.hidden}).length;fo.hidden=!hid;if(hid)put(fo,'Прошедшие эфиры: '+hid+', показать ↓');
+
+    // бегущая строка
+    var run=$('run'),z='<s>/</s>',r='';
+    if(today){
+      var nx=next?(next.d===today?'<b>Далее в&nbsp;'+hm(next.t)+'</b> '+P[next.k][0]:'<b>'+next.d+' декабря</b> продолжаем в&nbsp;'+hm(next.t)):'';
+      if(live)r='<b>'+(q?'Вопросы спикеру':'● В эфире')+'</b> '+P[live.k][0]+z+(nx?nx+z:'')+'Вопросы спикеру в&nbsp;чате'+z;
+      else if(next&&next.d===today)r=(t<dl[0].t?'<b>Сегодня старт в&nbsp;'+hm(next.t)+'</b> '+P[next.k][0]:nx)+z+'Эфиры идут онлайн'+z;
+      else if(dl.length)r='<b>Эфиры дня завершены</b>'+z+(nx?nx+z:'Спасибо, что были с&nbsp;нами'+z);
+    }
+    run.hidden=!r;if(r)put(run.firstChild,new Array(9).join(r));
+
+    chipDraw(live,q);
+  }
+
+  function chipDraw(s,q){
+    if(!s||closed===s.t){if(chip)chip.classList.remove('show');return}
+    if(!chip){
+      chip=document.createElement('div');chip.className='ccl-chip';chip.setAttribute('role','region');chip.setAttribute('aria-label','Сейчас в эфире');
+      chip.innerHTML='<img alt=""><div class="ccl-chip__t"><div class="ccl-chip__l"><i class="ccl-dot"></i><span></span><em></em></div><div class="ccl-chip__n"></div></div><a href="'+WATCH+'" target="_blank" rel="noopener">Смотреть</a><button type="button" aria-label="Скрыть">×</button>';
+      chip.querySelector('button').onclick=function(){closed=chip._t;chip.classList.remove('show')};
+      document.body.appendChild(chip);void chip.offsetWidth;
+    }
+    if(chip._t!==s.t){chip._t=s.t;chip.querySelector('img').src=cover(s.k);chip.querySelector('.ccl-chip__n').textContent=P[s.k][0];chip.querySelector('em').textContent='до '+hm(s.e)}
+    chip.querySelector('.ccl-chip__l span').textContent=q?'Вопросы спикеру':window.innerWidth<640?'В эфире':'Сейчас в эфире';
+    chip.classList.toggle('q',!!q);chip.classList.add('show');
+  }
+  // не перекрываем всплывашку «Новая регистрация»
+  function chipPos(){
+    if(!chip||!chip.classList.contains('show'))return;
+    var ts=document.getElementById('wbRegToast'),b='';
+    if(ts&&ts.classList.contains('wb-on')){var r=ts.getBoundingClientRect(),c=chip.getBoundingClientRect();if(r.height&&r.right>c.left&&r.left<c.right)b=(r.height+(window.innerWidth<480?12:16)+12)+'px'}
+    if(chip.style.bottom!==b)chip.style.bottom=b;
+  }
+  tick();setInterval(tick,5000);setInterval(chipPos,500);
+  window.addEventListener('resize',tick);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)tick()});
+})();
+</script>
