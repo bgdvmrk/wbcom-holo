@@ -43,7 +43,7 @@ body{margin:0;background:#0d0d0d;color:#fff;font-family:'TildaSans',Arial,sans-s
 .more{margin-top:34px;display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
 .mi{text-align:center}.mi .av{width:96px;height:96px;margin:0 auto 10px}.mi .nm{font-size:15px;font-weight:700}.mi .rg{color:#ff8a5c;font-size:13px;font-weight:700;margin-top:3px}
 .h3{font-size:22px;font-weight:700;margin:40px 0 4px}.sub{color:#9a9a9a;font-size:14px}
-@media(max-width:900px){.ga{grid-template-columns:repeat(2,1fr);gap:12px}.gc{grid-template-columns:repeat(2,1fr);gap:12px}.more{grid-template-columns:repeat(3,1fr)}
+@media(max-width:900px){.stats{flex-wrap:wrap}.stats div{flex:1 1 45%}.stats div:last-child{flex-basis:100%;border-left:0;padding-left:0;border-top:1px solid #262626}.rb>div{min-width:0}.pg{overflow:hidden}.ga{grid-template-columns:repeat(2,1fr);gap:12px}.gc{grid-template-columns:repeat(2,1fr);gap:12px}.more{grid-template-columns:repeat(3,1fr)}
 .tt{font-size:34px;letter-spacing:-2px}.stats b{font-size:28px}.stats div{padding-left:12px}.stats span{font-size:12px}
 .rb{grid-template-columns:56px 1fr;gap:6px 14px;align-items:start}.rb .av{width:56px;height:56px;grid-row:1/4}.rb .wh{grid-column:2}.rb .wh b{font-size:18px;display:inline}.rb .wh span{margin-left:6px}
 .rb .inf{grid-column:2}.rb .rg{grid-column:2}.rb .nm{font-size:18px}.rb .tp{font-size:15px}}
@@ -76,7 +76,7 @@ document.getElementById('A').innerHTML=head()+'<div class=ga>'+S.map(function(s)
 '<div class=bd><div class=nm>'+s[1]+'</div><div class=rg>'+s[5]+'</div><div class=tp>'+tp(s)+'</div></div></div>'}).join('')+'</div>';
 // B
 function rowB(s){return '<div class=rb><div class="wh'+(s[3]?'':' s')+'">'+(s[3]?'<b>'+s[3][1]+':00</b><span>'+s[3][0]+' декабря</span>':'<b>Время скоро</b>')+'</div>'+
-'<div class=av style="background-image:url('+av(s)+')"></div><div class=inf><div class=nm>'+s[1]+'</div>'+tg(s)+'<div class=tp>'+tp(s)+'</div></div>'+
+'<div class=av style="background-image:url('+av(s)+')"></div><div class=inf><div class=nm>'+s[1]+'</div>'+tg(s)+(s[4]?'<div class=tp>'+s[4]+'</div>':'')+'</div>'+
 '<div class=rg><b>'+s[5]+'</b><span>'+s[6]+'</span></div></div>'}
 document.getElementById('Bv').innerHTML=head()+'<div class=dsep>24 декабря</div>'+timed.filter(function(s){return s[3][0]==24}).map(rowB).join('')+
 '<div class=dsep>25 декабря</div>'+timed.filter(function(s){return s[3][0]==25}).map(rowB).join('')+
