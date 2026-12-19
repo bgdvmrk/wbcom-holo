@@ -1,0 +1,233 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Голограмма claudeconf — предпросмотр</title><style>body{margin:0;background:#111}</style></head><body><div style="height:60px;background:#111"></div>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;900&display=swap">
+<style>
+.wbh{--page:#EEF1F5;--ink:#0A0A0A;--soft:#6B7280;--brand:#DC3025;--brand-h:#B8231A;--ease:cubic-bezier(.32,.72,0,1);--tight:"Inter Tight","Inter",-apple-system,sans-serif;--gut:clamp(16px,2.4vw,36px);
+  position:relative;height:min(68svh,600px);min-height:500px;overflow:hidden;background:var(--page);color:var(--ink);font-family:var(--tight);-webkit-font-smoothing:antialiased}
+.wbh *,.wbh *::before,.wbh *::after{box-sizing:border-box;margin:0;padding:0}
+.wbh__stage{position:absolute;inset:0 0 0 36%}
+.wbh__stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.wbh__back{z-index:0}.wbh__front{z-index:3;pointer-events:none}
+.wbh__person{position:absolute;z-index:1;left:50%;bottom:0;height:116%;aspect-ratio:1000/758;transform:translateX(-50%);transition:opacity .35s var(--ease);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14%);mask-image:linear-gradient(90deg,transparent 0,#000 14%)}
+.wbh__video{display:block;width:100%;height:100%;object-fit:contain}
+.wbh__who{position:absolute;z-index:4;left:50%;bottom:clamp(18px,3vh,30px);transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:8px 16px 8px 12px;border-radius:999px;background:rgba(255,255,255,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 10px 30px -12px rgba(15,23,42,.35);font-weight:700;font-size:15px;letter-spacing:-.01em;white-space:nowrap;color:var(--ink);transition:opacity .35s var(--ease)}
+.wbh__who i{width:8px;height:8px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 4px rgba(220,48,37,.18)}
+.wbh__who span{font-weight:600;color:var(--soft)}
+.wbh__who.is-off{opacity:0}
+.wbh__say{position:absolute;z-index:4;top:50%;transform:translateY(-50%);left:var(--gut);max-width:min(640px,44vw)}
+.wbh__kicker{font-weight:700;font-size:clamp(15px,1.1vw,18px);color:var(--soft);letter-spacing:-.01em;margin-bottom:16px}
+.wbh__say h2{font-weight:600;font-size:clamp(30px,2.9vw,54px);line-height:1.04;letter-spacing:-.04em;text-wrap:balance;color:var(--ink)}
+.wbh__say h2 b{color:var(--brand);font-weight:600}
+.wbh__note{display:flex;align-items:center;gap:12px;margin-top:26px;font-weight:600;font-size:17px;line-height:1.25;color:#374151;max-width:330px}
+.wbh__note b{font-weight:900;font-size:34px;letter-spacing:-.045em;color:var(--brand);white-space:nowrap}
+.wbh__cta{margin-top:30px;display:flex;align-items:center;gap:20px}
+.wbh__btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:66px;padding:0 38px;border-radius:999px;background:var(--brand);color:#fff!important;text-decoration:none!important;font-weight:700;font-size:21px;letter-spacing:-.01em;transition:background .25s,transform .25s var(--ease)}
+.wbh__btn:hover{background:var(--brand-h);transform:translateY(-1px)}
+.wbh__btn svg{width:21px;height:21px}
+.wbh__cta small{font-size:13px;line-height:1.35;color:var(--soft);max-width:230px}
+.wbh .rise{opacity:1}
+.wbh .rise.is-in{opacity:1;transform:translateY(-50%)}
+@media (max-width:760px){
+  .wbh{height:auto;min-height:0;max-height:none;display:flex;flex-direction:column;padding:0 var(--gut) 28px}
+  .wbh__stage{position:relative;inset:auto;height:64vw;margin:0 calc(-1*var(--gut)) 18px;order:1;overflow:hidden}
+  .wbh__person{left:0;right:0;width:auto;height:75.8vw;aspect-ratio:auto;transform:none}
+  .wbh__who{font-size:13px;padding:6px 13px 6px 11px;bottom:10px}
+  .wbh__kicker{display:none}
+  .wbh__video{object-position:50% 100%}
+  .wbh__say,.wbh .rise.is-in{position:static;max-width:none;order:2;transform:none}
+  .wbh__say h2{font-size:clamp(25px,6.9vw,36px)}
+  .wbh__note{margin-top:14px;max-width:none;font-size:16px}
+  .wbh__note b{font-size:28px}
+  .wbh__cta{flex-direction:column;align-items:stretch;margin-top:18px}
+  .wbh__btn{min-height:56px;font-size:18px}
+}
+@media (prefers-reduced-motion:reduce){.wbh .rise{opacity:1;transition:none}}
+</style>
+
+<section class="wbh is-loading" id="wbholo">
+  <div class="wbh__stage" aria-hidden="true">
+    <canvas class="wbh__back"></canvas>
+    <div class="wbh__person">
+      <video class="wbh__video" autoplay muted loop playsinline preload="auto"></video>
+    </div>
+    <canvas class="wbh__front"></canvas>
+    <p class="wbh__who"><i></i><b>Артём Воронков</b><span>· спикер ClaudeConf</span></p>
+  </div>
+  <div class="wbh__say rise">
+    <p class="wbh__kicker">Онлайн-конференция claudeconf.ru</p>
+    <h2>Эксперты, блогеры и&nbsp;предприниматели показывают, <b>как ИИ уже приносит деньги их&nbsp;бизнесу</b></h2>
+    <p class="wbh__note"><b>3</b><span>дня эфиров, 24–26&nbsp;декабря, онлайн</span></p>
+    <div class="wbh__cta">
+      <a class="wbh__btn" href="https://t.me/claudeconfbot?start=site" target="_blank" rel="noopener">Зарегистрироваться<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4.5L15.5 10 11 14.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<script type="module">
+const BASE = (window.CCHOLO_BASE || "https://bgdvmrk.github.io/wbcom-holo/cc/holo2/");
+const root = document.getElementById("wbholo");
+const video = root.querySelector(".wbh__video");
+video.muted = true;
+video.poster = BASE + "holo-poster.webp?v=1";
+// Прозрачный фон: Safari/iPhone — HEVC с альфой (.mp4), остальные — VP9 с альфой (.webm)
+const ua = navigator.userAgent;
+const isSafari = /AppleWebKit/.test(ua) && !/(Chrome|Chromium|Edg|Android)\//.test(ua);
+const toPoster = () => { if (video.isConnected) video.replaceWith(Object.assign(new Image(), { src: BASE + "holo-poster.webp?v=1", className: "wbh__video", alt: "" })); };
+video.addEventListener("error", toPoster, { once: true });
+video.src = BASE + (isSafari ? "holo-hevc.mp4?v=1" : "holo.webm?v=1");
+video.play().catch(() => {});
+["touchstart", "scroll", "pointerdown"].forEach((ev) => window.addEventListener(ev, () => video.play().catch(() => {}), { once: true, passive: true }));
+
+// Карточки вокруг спикера: задний холст — за спиной, передний — перед ним
+// Спикеры по очереди: в видео каждый идёт SEG секунд, вокруг летают слайды из его же выступления
+const SEG = 3.52;
+// face — лицо в кадре видео 1000×758: слайды, пролетая перед ним, тают
+// regs — регалии: летают вокруг спикера оранжевой голограммой (крупно цифра, ниже подпись)
+const SPEAKERS = [
+  { name: "Артём Воронков", face: [363, 290, 235, 235], regs: [["58,5 млн ₽", "с тг-канала"], ["+15 000", "подписчиков с нуля за 2 месяца"], ["200+ заявок", "в неделю"]] },
+  { name: "Владимир Сургай", face: [362, 290, 235, 235], regs: [["SurgayGPT", "его создатель"], ["2+ млрд", "сделали бизнесу его ученики"], ["ВШЭ", "экс-преподаватель магистратуры"]] },
+  { name: "Денис Сметнев", face: [362, 290, 235, 235], regs: [["Skyeng", "сооснователь"], ["uForce", "сооснователь"], ["14 000", "подписчиков в канале о бизнесе"]] },
+  { name: "Эдвард Гришин", face: [362, 290, 235, 235], regs: [["360 лидов", "за 8 дней дал ИИ-продавец"], ["30+ компаний", "за год у его студии"], ["13 лет", "топ-менеджер: Яндекс Маркет, Купер"]] },
+  { name: "Николай Волосянков", face: [363, 290, 235, 235], regs: [["$40 874", "выручка за ноябрь"], ["В одиночку", "вместо команды — ИИ-агенты"], ["95 000", "подписчиков в канале"]] },
+  { name: "Николай Шейко", face: [363, 290, 235, 235], regs: [["65% → 96%", "точность ИИ-агента его студии"], ["Вдвое больше", "выгодных тендеров для «Полипластика»"], ["19 000", "подписчиков в канале"]] },
+];
+const CARDS = [
+  { back: 0.7, front: -0.6, phase: 0.0 },
+  { back: 0.35, front: -0.9, phase: 2.1 },
+  { back: 0.55, front: -0.75, phase: 4.2 },
+];
+const who = root.querySelector(".wbh__who"), whoName = who.querySelector("b"), whoNote = who.querySelector("span");
+const person = root.querySelector(".wbh__person");
+const segNow = () => Math.min(SPEAKERS.length - 1, Math.floor((video.currentTime || 0) / SEG));
+let holo = null;
+async function startHolo(back, front) {
+  const THREE = await import("https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js");
+  const load = (src) => new Promise((ok, no) => { const i = new Image(); i.crossOrigin = "anonymous"; i.onload = () => ok(i); i.onerror = no; i.src = src; });
+  const small = window.innerWidth < 760;
+  await document.fonts.load("900 100px \"Inter Tight\"").catch(() => {}); await document.fonts.load("600 50px \"Inter Tight\"").catch(() => {});
+  const mk = (canvas) => { const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); r.setPixelRatio(Math.min(devicePixelRatio, 2)); return r; };
+  const rBack = mk(back), rFront = mk(front);
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
+  camera.position.set(0, 0, small ? 5.2 : 4.9);
+  // оранжевая голограмма: светящаяся плашка, строки развёртки, белый текст — читается на любом фоне
+  const tex = ([big, sub]) => {
+    const W = 1000, H = 400, pad = 60;
+    const c = document.createElement("canvas"); c.width = W + pad * 2; c.height = H + pad * 2;
+    const x = c.getContext("2d");
+    const box = () => { x.beginPath(); x.roundRect(pad, pad, W, H, 44); };
+    x.shadowColor = "rgba(255,110,20,.75)"; x.shadowBlur = 56; box();
+    const g = x.createLinearGradient(pad, pad, pad + W, pad + H);
+    g.addColorStop(0, "rgba(255,112,10,.97)"); g.addColorStop(1, "rgba(226,52,12,.97)");
+    x.fillStyle = g; x.fill(); x.shadowColor = "transparent";
+    x.save(); box(); x.clip();
+    x.fillStyle = "rgba(255,255,255,.07)"; for (let y = pad; y < pad + H; y += 8) x.fillRect(pad, y, W, 3);
+    const gl = x.createLinearGradient(0, pad, 0, pad + H * 0.55); gl.addColorStop(0, "rgba(255,255,255,.18)"); gl.addColorStop(1, "rgba(255,255,255,0)");
+    x.fillStyle = gl; x.fillRect(pad, pad, W, H * 0.55);
+    x.restore();
+    box(); x.lineWidth = 4; x.strokeStyle = "rgba(255,235,200,.95)"; x.stroke();
+    x.fillStyle = "#fff"; x.textBaseline = "alphabetic";
+    let fs = 150; x.font = `900 ${fs}px "Inter Tight", Inter, sans-serif`;
+    while (x.measureText(big).width > W - 110 && fs > 70) { fs -= 6; x.font = `900 ${fs}px "Inter Tight", Inter, sans-serif`; }
+    x.shadowColor = "rgba(110,20,0,.55)"; x.shadowBlur = 14; x.shadowOffsetY = 3;
+    x.fillText(big, pad + 56, pad + 60 + fs * 0.82);
+    let ss = small ? 74 : 54; x.font = `600 ${ss}px "Inter Tight", Inter, sans-serif`;
+    while (x.measureText(sub).width > W - 110 && ss > 34) { ss -= 2; x.font = `600 ${ss}px "Inter Tight", Inter, sans-serif`; }
+    x.fillText(sub, pad + 58, pad + H - 58);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+    return { t, aspect: c.height / c.width };
+  };
+  const texs = SPEAKERS.map((sp) => sp.regs.map(tex));
+  const cards = CARDS.map((c, i) => {
+    const { t, aspect } = texs[0][i];
+    const w = small ? 1.2 : 1.36;
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, w * aspect), new THREE.MeshBasicMaterial({ map: t, transparent: true, opacity: 0, depthWrite: false }));
+    m.userData = { ...c, w, h: w * aspect }; scene.add(m); return m;
+  });
+  const ORBIT_X = 2.0, ORBIT_Z = 0.9, MARGIN = 0.06;
+  const TAN = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+  const view = { orbitX: ORBIT_X, cardScale: 1 };
+  const resize = () => {
+    const { clientWidth: w, clientHeight: h } = front;
+    if (!w || !h) return;
+    rBack.setSize(w, h, false); rFront.setSize(w, h, false);
+    camera.aspect = w / h; camera.updateProjectionMatrix();
+    const halfW = TAN * camera.position.z * camera.aspect;
+    const maxW = Math.max(...cards.map((m) => m.userData.w));
+    view.cardScale = Math.min(1, (halfW * 2) / (maxW * 2.7));
+    view.orbitX = Math.max(0.5, Math.min(ORBIT_X, halfW - (maxW * view.cardScale) / 2 - MARGIN));
+  };
+  new ResizeObserver(resize).observe(front); resize();
+  let visible = true;
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(front);
+  let revealStart = null;
+  const clock = new THREE.Clock();
+  let seg = 0, swapAt = -10;
+  rFront.setAnimationLoop(() => {
+    if (!visible || document.hidden) return;
+    const t = clock.getElapsedTime();
+    const sNow = video.isConnected ? segNow() : 0;
+    if (sNow !== seg) {
+      seg = sNow; swapAt = t;
+      cards.forEach((m, i) => { m.material.map = texs[seg][i].t; m.material.needsUpdate = true; });
+      who.classList.add("is-off");
+      setTimeout(() => { whoName.textContent = SPEAKERS[seg].name; whoNote.textContent = "· спикер ClaudeConf"; who.classList.remove("is-off"); }, 250);
+    }
+    const swap = THREE.MathUtils.smoothstep(t - swapAt, 0, 0.45);
+    const shown = revealStart === null ? 0 : Math.max(0, Math.min(1, (performance.now() - revealStart - 700) / 900));
+    // лицо текущего спикера в координатах холста (видео вписано в .wbh__person через object-fit: contain)
+    const cr = front.getBoundingClientRect(), pr = person.getBoundingClientRect();
+    const k = Math.min(pr.width / 1000, pr.height / 758);
+    const vx = pr.left - cr.left + (pr.width - 1000 * k) / 2;
+    const vy = pr.top - cr.top + (pr.height - 758 * k) * (small ? 1 : 0.5);
+    const fc = SPEAKERS[seg].face;
+    const fx0 = vx + (fc[0] - fc[2] * 0.3) * k, fx1 = vx + (fc[0] + fc[2] * 1.3) * k;
+    const fy0 = vy + (fc[1] - fc[3] * 0.45) * k, fy1 = vy + (fc[1] + fc[3] * 1.2) * k;
+    const faceArea = (fx1 - fx0) * (fy1 - fy0);
+    cards.forEach((m) => {
+      const a = t * 0.22 + m.userData.phase;
+      const z = Math.sin(a) * ORBIT_Z;
+      const limY = TAN * (camera.position.z - z) - (m.userData.h * view.cardScale) / 2 - MARGIN;
+      const yRaw = m.userData.back + (m.userData.front - m.userData.back) * (Math.sin(a) + 1) / 2 + Math.sin(t * 0.6 + m.userData.phase) * 0.04;
+      m.scale.setScalar(view.cardScale);
+      m.position.set(Math.cos(a) * view.orbitX, Math.max(-limY, Math.min(limY, yRaw)), z);
+      m.lookAt(camera.position.x, m.position.y, camera.position.z);
+      m.rotateY(Math.cos(a) * -0.35);
+      // перекрытие лица карточкой спереди → карточка плавно тает
+      let cover = 0;
+      if (z > 0 && faceArea > 0) {
+        m.updateMatrixWorld();
+        const hw = m.userData.w / 2, hh = m.userData.h / 2;
+        let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+        [[-hw, -hh], [hw, -hh], [hw, hh], [-hw, hh]].forEach(([px, py]) => {
+          const v = new THREE.Vector3(px, py, 0).applyMatrix4(m.matrixWorld).project(camera);
+          const sx = (v.x + 1) / 2 * cr.width, sy = (1 - v.y) / 2 * cr.height;
+          x0 = Math.min(x0, sx); x1 = Math.max(x1, sx); y0 = Math.min(y0, sy); y1 = Math.max(y1, sy);
+        });
+        const ix = Math.max(0, Math.min(x1, fx1) - Math.max(x0, fx0)), iy = Math.max(0, Math.min(y1, fy1) - Math.max(y0, fy0));
+        cover = Math.min(1, (ix * iy) / faceArea * 5);
+      }
+      m.userData.cover = (m.userData.cover || 0) + (cover - (m.userData.cover || 0)) * 0.12;
+      m.material.opacity = shown * swap * (1 - 0.8 * m.userData.cover) * (0.82 + 0.18 * THREE.MathUtils.smoothstep(z, -0.35, 0.35));
+    });
+    cards.forEach((m) => { m.visible = m.position.z < 0; }); rBack.render(scene, camera);
+    cards.forEach((m) => { m.visible = m.position.z >= 0; }); rFront.render(scene, camera);
+  });
+  return { reveal: () => { revealStart = performance.now(); } };
+}
+
+// Человек виден сразу: не ждём загрузки слайдов и включаем блок заранее, до его появления на экране
+let opened = false;
+const reveal = () => {
+  opened = true;
+  root.classList.remove("is-loading");
+  video.play().catch(() => {});
+  setTimeout(() => { if (video.isConnected && video.paused) video.play().catch(toPoster); }, 1200);
+  root.querySelectorAll(".rise").forEach((e) => e.classList.add("is-in"));
+  holo?.reveal();
+};
+const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); reveal(); } }, { rootMargin: "600px 0px" });
+io.observe(root);
+startHolo(root.querySelector(".wbh__back"), root.querySelector(".wbh__front"))
+  .then((x) => { holo = x; if (opened) holo.reveal(); }).catch(() => {});
+</script>
+<div style="height:200px;background:#111"></div></body></html>
