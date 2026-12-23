@@ -201,6 +201,15 @@
       "tg": "NeurodigitalArt",
       "ava": "shulgin_ava.webp?v=1",
       "v": 1
+    },
+    "nabiev": {
+      "name": "Шукур Набиев",
+      "topic": "Как выйти на $5 000 в месяц на зарубежном YouTube с помощью ИИ",
+      "tg": "nbvbusiness",
+      "ava": "nabiev_ava.webp?v=1",
+      "v": 1,
+      "reg": "13 кнопок YouTube",
+      "regd": "в том числе 2 золотые; 9 лет в бизнесе на YouTube, основатель Forge Media"
     }
   },
   "slots": [
@@ -308,6 +317,11 @@
       26,
       16,
       "chibisov"
+    ],
+    [
+      26,
+      17,
+      "nabiev"
     ]
   ],
   "draft": [],
