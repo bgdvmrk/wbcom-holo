@@ -1,0 +1,41 @@
+<!-- cc-prices: автосмена цен тарифов и таймера по графику Qtickets. Источник: qtickets → Мероприятия → Цены → модификаторы. Меняешь цены в Qtickets → меняй STEPS тут. -->
+<script>
+(function(){
+  // Каждый шаг: с какого момента (МСК) действует, цены Standart / Plus / Premium
+  var STEPS=[
+    {from:'2000-01-01T00:00:00+03:00',p:[1990,2490,2990]},
+    {from:'2026-12-24T00:00:00+03:00',p:[2990,3490,3990]},
+    {from:'2026-12-25T00:00:00+03:00',p:[3990,4990,5990]},
+    {from:'2026-12-26T00:00:00+03:00',p:[5990,6990,7990]},
+    {from:'2026-12-27T00:00:00+03:00',p:[7990,8990,9990]}
+  ];
+  var SALES_END='2027-01-11T00:00:00+03:00';
+  var MON=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+  var R='#rec6181386801 ';
+  var CUR=['176148801371688590','176148886172479900','176148902936962130'];
+  var NEXT=[['176244148742991010','176244150123693850'],['1788951456402000002','1788951456402000003'],['1788951497645000005','1788951497645000006']];
+  var LABEL='1762441357511';
+  function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+'₽';}
+  function atom(id){return document.querySelector(R+'.tn-elem[data-elem-id="'+id+'"] .tn-atom');}
+  function set(id,html,show){var a=atom(id);if(!a)return;if(a.innerHTML!==html)a.innerHTML=html;var e=a.closest('.tn-elem');if(e)e.style.visibility=show===false?'hidden':'';}
+  function msk(t){var d=new Date(t+3*36e5);return d.getUTCDate()+' '+MON[d.getUTCMonth()];}
+  var labelOrig=null;
+  function run(){
+    var now=Date.now(),i=0;
+    for(var k=0;k<STEPS.length;k++)if(now>=Date.parse(STEPS[k].from))i=k;
+    var cur=STEPS[i],nx=STEPS[i+1];
+    for(var j=0;j<3;j++){
+      set(CUR[j],'<strong>'+fmt(cur.p[j])+'</strong>');
+      if(nx){set(NEXT[j][0],'с '+msk(Date.parse(nx.from)));set(NEXT[j][1],'<strong>'+fmt(nx.p[j])+'</strong>');}
+      else{set(NEXT[j][0],'',false);set(NEXT[j][1],'',false);}
+    }
+    var end=nx?nx.from:SALES_END;
+    var tm=document.querySelectorAll(R+'.wbtimer');
+    for(var t=0;t<tm.length;t++)if(tm[t].getAttribute('data-end')!==end)tm[t].setAttribute('data-end',end);
+    var la=atom(LABEL);
+    if(la){if(labelOrig===null)labelOrig=la.innerHTML;var lt=nx?labelOrig.replace(/\s*на\s*100\s*%/,''):labelOrig.replace(/До повышения цен(\s*на\s*100\s*%)?/,'До закрытия продаж записей');if(la.innerHTML!==lt)la.innerHTML=lt;}
+  }
+  function start(){run();setInterval(run,1000);}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+</script>
