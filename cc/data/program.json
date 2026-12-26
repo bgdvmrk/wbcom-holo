@@ -212,15 +212,6 @@
       "v": 1,
       "reg": "13 кнопок YouTube",
       "regd": "в том числе 2 золотые; 9 лет в бизнесе на YouTube, основатель Forge Media"
-    },
-    "milenkin": {
-      "name": "Алерон Миленькин",
-      "topic": "Claude ведёт два моих проекта на 99%: как это устроено",
-      "tg": "datafeeling",
-      "ava": "milenkin_ava.webp?v=2",
-      "v": 1,
-      "reg": "8 прибыльных микро-SaaS",
-      "regd": "экс-лидер ML в Dodo Brands, канал на 14 000"
     }
   },
   "slots": [
@@ -333,11 +324,6 @@
       26,
       17,
       "nabiev"
-    ],
-    [
-      26,
-      18,
-      "milenkin"
     ]
   ],
   "draft": [],
